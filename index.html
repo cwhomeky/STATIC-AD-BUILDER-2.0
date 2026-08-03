@@ -64,6 +64,17 @@
                 </div>
             </div>
 
+            <!-- MLS DATA AUTO-FILL ENGINE -->
+            <hr>
+            <div class="bg-blue-50 p-3 rounded-lg border border-blue-200 space-y-2">
+                <label class="block text-xs font-bold uppercase text-blue-900">⚡ MLS Import / Auto-Fill Box</label>
+                <p class="text-[11px] text-slate-600">Paste your raw MLS printout, sheet copy, or listing description here to automatically fill out price, specs, subdivision, and selling points.</p>
+                <textarea id="mls-raw-input" rows="3" placeholder="Paste MLS Listing details here (e.g. Price: $49,000, Acres: 0.68, Address: Lot 12 Sweet Grass Circle, MLS #: 1234567, LaRue County Schools...)" class="w-full p-2 border rounded-lg text-xs bg-white"></textarea>
+                <button onclick="parseMLSData()" class="w-full bg-blue-900 text-white py-2 rounded-lg font-bold hover:bg-blue-800 transition text-xs shadow-sm">
+                    Auto-Populate Ad Fields
+                </button>
+            </div>
+
             <!-- Property Details -->
             <hr>
             <div class="space-y-3">
@@ -90,7 +101,7 @@
                         <input type="text" id="input-price" value="$49,000" class="w-full mt-1 p-2 border rounded-lg text-xs">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600">Acreage</label>
+                        <label class="block text-xs font-semibold text-slate-600">Acreage / Size</label>
                         <input type="text" id="input-acres" value="0.68 AC" class="w-full mt-1 p-2 border rounded-lg text-xs">
                     </div>
                 </div>
@@ -108,7 +119,7 @@
 
                 <!-- PROPERTY DESCRIPTION TEXTAREA -->
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600">Property Description / Remarks</label>
+                    <label class="block text-xs font-semibold text-slate-600">Property Description / Selling Points</label>
                     <textarea id="input-description" rows="3" class="w-full mt-1 p-2 border rounded-lg text-xs">Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields! Pristine, build-ready lots in a peaceful rural setting with convenient access to nearby amenities, schools, and commuter routes.</textarea>
                 </div>
 
@@ -281,6 +292,47 @@
         syncField('input-description', 'display-description');
         syncField('input-agent', 'display-agent', 'Call ');
         syncField('input-email', 'display-email', '✉ ');
+
+        // MLS AUTO-FILL PARSER LOGIC
+        function parseMLSData() {
+            const rawText = document.getElementById('mls-raw-input').value;
+            if (!rawText.trim()) return;
+
+            // Extract Price
+            const priceMatch = rawText.match(/\$\s*[\d,]+/);
+            if (priceMatch) {
+                document.getElementById('input-price').value = priceMatch[0];
+                document.getElementById('display-price').innerText = '💲 Price: ' + priceMatch[0];
+            }
+
+            // Extract Acres / Lot Size
+            const acresMatch = rawText.match(/(\d+(\.\d+)?)\s*(acres?|ac|sqft|sq\.?\s*ft)/i);
+            if (acresMatch) {
+                document.getElementById('input-acres').value = acresMatch[0].toUpperCase();
+                document.getElementById('display-acres').innerText = '📐 Size: ' + acresMatch[0].toUpperCase();
+            }
+
+            // Extract MLS #
+            const mlsMatch = rawText.match(/(mls\s*#?\s*:?\s*)(\d+)/i);
+            if (mlsMatch) {
+                const mlsVal = 'MLS #' + mlsMatch[2];
+                document.getElementById('input-mls').value = mlsVal;
+                document.getElementById('display-mls').innerText = mlsVal;
+            }
+
+            // Extract Schools
+            const schoolMatch = rawText.match(/([A-Za-z\s]+(County|City)?\s*Schools)/i);
+            if (schoolMatch) {
+                document.getElementById('input-school').value = schoolMatch[0].trim();
+                document.getElementById('display-school').innerText = schoolMatch[0].trim();
+            }
+
+            // Populate Description / Remarks if text contains a remarks section
+            if (rawText.length > 50) {
+                document.getElementById('input-description').value = rawText.trim();
+                document.getElementById('display-description').innerText = rawText.trim();
+            }
+        }
 
         // Dynamic QR Link Sync
         document.getElementById('input-qr-url').addEventListener('input', (e) => {
