@@ -68,8 +68,8 @@
             <hr>
             <div class="bg-blue-50 p-3 rounded-lg border border-blue-200 space-y-2">
                 <label class="block text-xs font-bold uppercase text-blue-900">⚡ MLS Import / Auto-Fill Box</label>
-                <p class="text-[11px] text-slate-600">Paste your raw MLS printout or listing sheet copy here to automatically populate address, price, specs, and property details.</p>
-                <textarea id="mls-raw-input" rows="3" placeholder="Paste MLS Listing details here (e.g. Address: Lot 12 Sweet Grass Circle, Hodgenville, KY, Price: $49,000, Acres: 0.68 AC, MLS #: 1234567, LaRue County Schools...)" class="w-full p-2 border rounded-lg text-xs bg-white"></textarea>
+                <p class="text-[11px] text-slate-600">Paste your raw MLS listing copy here to automatically extract Lot Number, City, State, Zip, Price, Acreage, MLS #, and School District.</p>
+                <textarea id="mls-raw-input" rows="3" placeholder="Paste MLS details here (e.g. Lot 12, Hodgenville, KY 42748. Price: $49,000, 0.68 Acres, MLS #1234567, LaRue County Schools...)" class="w-full p-2 border rounded-lg text-xs bg-white"></textarea>
                 <button onclick="parseMLSData()" class="w-full bg-blue-900 text-white py-2 rounded-lg font-bold hover:bg-blue-800 transition text-xs shadow-sm">
                     Auto-Populate Ad Fields
                 </button>
@@ -90,9 +90,10 @@
                     <input type="text" id="input-headline" value="Your Dream Build Lot in Scenic LaRue County!" class="w-full mt-1 p-2 border rounded-lg text-xs">
                 </div>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600">Property Address</label>
-                    <input type="text" id="input-address" value="Lot 12 Sweet Grass Circle, Hodgenville, KY" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                <!-- DEDICATED LOT / CITY / STATE / ZIP ADDRESS BOX -->
+                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
+                    <label class="block text-xs font-bold uppercase text-slate-700">Property Address (Lot, City, State, Zip Only)</label>
+                    <input type="text" id="input-address" value="Lot 12, Hodgenville, KY 42748" class="w-full p-2 border rounded-lg text-xs bg-white">
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
@@ -220,9 +221,9 @@
                     Your Dream Build Lot in Scenic LaRue County!
                 </div>
 
-                <!-- Sub-banner / Address Badge -->
+                <!-- Sub-banner / Address Badge (Lot, City, State, Zip Only) -->
                 <div class="card-bg mx-2 py-1.5 px-3 rounded-md font-bold text-xs shadow-md" id="display-address">
-                    Lot 12 Sweet Grass Circle, Hodgenville, KY
+                    Lot 12, Hodgenville, KY 42748
                 </div>
 
                 <!-- Price & Spec Badges -->
@@ -293,26 +294,29 @@
         syncField('input-agent', 'display-agent', 'Call ');
         syncField('input-email', 'display-email', '✉ ');
 
-        // MLS AUTO-FILL PARSER LOGIC WITH AUTOMATIC ADDRESS EXTRACTION
+        // MLS AUTO-FILL PARSER LOGIC (LOT, CITY, STATE, ZIP PARSER)
         function parseMLSData() {
             const rawText = document.getElementById('mls-raw-input').value;
             if (!rawText.trim()) return;
 
-            // Extract Property Address (Matches "Address:", "Property Address:", or street address patterns like "123 Main St", "Lot 12 Sweet Grass Cir")
-            const explicitAddressMatch = rawText.match(/(?:address|location|property)\s*:?\s*([^\n\r,]+(?:,[^\n\r]+){1,2})/i);
-            const streetPatternMatch = rawText.match(/\b(?:lot\s*\d+||\d+)\s+[A-Za-z0-9\s\.\'-]+(?:\b(?:st|street|rd|road|dr|drive|cir|circle|ln|lane|way|ct|court|blvd|boulevard|pkwy|parkway|hwy|highway|loop|trl|trail)\b)[^\n\r]*/i);
+            // Extract Lot Number
+            const lotMatch = rawText.match(/lot\s*#?\s*(\d+[A-Za-z]?)/i);
+            const lotNum = lotMatch ? `Lot ${lotMatch[1]}` : 'Lot --';
 
-            let extractedAddress = "";
-            if (explicitAddressMatch) {
-                extractedAddress = explicitAddressMatch[1].trim();
-            } else if (streetPatternMatch) {
-                extractedAddress = streetPatternMatch[0].trim();
+            // Extract City, State Zip (e.g. Hodgenville, KY 42748 or Elizabethtown, KY 42701)
+            const cszMatch = rawText.match(/([A-Za-z\s]+),\s*([A-Z]{2})\s*(\d{5})/);
+            let addressFormatted = lotNum;
+
+            if (cszMatch) {
+                const city = cszMatch[1].trim();
+                const state = cszMatch[2].trim();
+                const zip = cszMatch[3].trim();
+                addressFormatted = `${lotNum}, ${city}, ${state} ${zip}`;
             }
 
-            if (extractedAddress) {
-                document.getElementById('input-address').value = extractedAddress;
-                document.getElementById('display-address').innerText = extractedAddress;
-            }
+            // Populate Address Input and Canvas Display
+            document.getElementById('input-address').value = addressFormatted;
+            document.getElementById('display-address').innerText = addressFormatted;
 
             // Extract Price
             const priceMatch = rawText.match(/\$\s*[\d,]+/);
@@ -343,7 +347,7 @@
                 document.getElementById('display-school').innerText = schoolMatch[0].trim();
             }
 
-            // Populate Description / Remarks
+            // Populate Description / Remarks if text contains a remarks section
             if (rawText.length > 50) {
                 document.getElementById('input-description').value = rawText.trim();
                 document.getElementById('display-description').innerText = rawText.trim();
