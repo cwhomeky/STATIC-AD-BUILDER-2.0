@@ -8,6 +8,10 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- html2canvas -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <!-- Google Font Backup (Great Vibes - Modern Script Fallback for Adeptly) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
     <style>
         /* Format Dimensions */
         .format-feed { width: 450px; min-height: 450px; }
@@ -22,6 +26,11 @@
         .theme-light { background-color: #1e3a8a !important; color: #ffffff !important; }
         .theme-light .card-bg { background-color: #ffffff !important; color: #1e293b !important; }
         .theme-light .text-muted { color: #475569 !important; }
+
+        /* Default Headline Script Font */
+        .script-headline {
+            font-family: 'AdeptlyCustom', 'Great Vibes', cursive, sans-serif;
+        }
     </style>
 </head>
 <body class="bg-slate-100 p-4 md:p-8 font-sans">
@@ -43,10 +52,15 @@
             </div>
 
             <div class="space-y-2">
-                <label class="block text-xs font-bold uppercase text-slate-500">2. Theme Style</label>
+                <label class="block text-xs font-bold uppercase text-slate-500">2. Theme Style & Font</label>
                 <div class="grid grid-cols-2 gap-2">
                     <button onclick="setTheme('light')" class="py-2 text-xs font-bold border rounded-lg bg-blue-900 text-white">Classic Navy</button>
                     <button onclick="setTheme('dark')" class="py-2 text-xs font-bold border rounded-lg bg-slate-900 text-white">Modern Dark</button>
+                </div>
+
+                <div class="pt-2">
+                    <label class="block text-xs font-semibold text-slate-600">Upload Font File (Adeptly.otf / Adeptly.ttf)</label>
+                    <input type="file" id="font-upload" accept=".otf,.ttf,.woff,.woff2" class="w-full mt-1 text-xs text-slate-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700">
                 </div>
             </div>
 
@@ -62,7 +76,7 @@
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600">Headline</label>
-                    <input type="text" id="input-headline" value="YOUR DREAM BUILD LOT IN SCENIC LARUE COUNTY!" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                    <input type="text" id="input-headline" value="Your Dream Build Lot in Scenic LaRue County!" class="w-full mt-1 p-2 border rounded-lg text-xs">
                 </div>
 
                 <div>
@@ -90,6 +104,12 @@
                         <label class="block text-xs font-semibold text-slate-600">School District</label>
                         <input type="text" id="input-school" value="LaRue County Schools" class="w-full mt-1 p-2 border rounded-lg text-xs">
                     </div>
+                </div>
+
+                <!-- PROPERTY DESCRIPTION TEXTAREA -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600">Property Description / Remarks</label>
+                    <textarea id="input-description" rows="3" class="w-full mt-1 p-2 border rounded-lg text-xs">Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields! Pristine, build-ready lots in a peaceful rural setting with convenient access to nearby amenities, schools, and commuter routes.</textarea>
                 </div>
 
                 <!-- MULTI-IMAGE UPLOAD -->
@@ -140,7 +160,17 @@
                 </div>
 
                 <hr>
-                <label class="block text-xs font-bold uppercase text-slate-500">4. Branding & QR Link</label>
+                <label class="block text-xs font-bold uppercase text-slate-500">4. Branding, Contact & QR Link</label>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600">Agent Info & Contact</label>
+                    <input type="text" id="input-agent" value="Patrick Washington | (216) 336-5533" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600">Agent Email</label>
+                    <input type="email" id="input-email" value="CWHOMEKY@GMAIL.COM" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                </div>
 
                 <div>
                     <label class="block text-xs font-semibold text-slate-600">Upload QR Code Image</label>
@@ -153,8 +183,8 @@
                 </div>
 
                 <div>
-                    <label class="block text-xs font-semibold text-slate-600">Agent Info & Contact</label>
-                    <input type="text" id="input-agent" value="Patrick Washington | (216) 336-5533" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                    <label class="block text-xs font-semibold text-slate-600">Upload Bottom Brokerage Logo (PENNBLACK.png)</label>
+                    <input type="file" id="logo-upload" accept="image/*" class="w-full mt-1 text-xs text-slate-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700">
                 </div>
             </div>
 
@@ -167,16 +197,16 @@
         <div class="lg:col-span-7 flex flex-col items-center justify-start min-h-[600px] bg-slate-200 p-6 rounded-xl border border-dashed border-slate-400">
             <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Live Canvas Preview</span>
             
-            <div id="ad-template" class="format-feed theme-light p-4 rounded-lg shadow-2xl flex flex-col justify-between text-center transition-all">
+            <div id="ad-template" class="format-feed theme-light p-4 rounded-lg shadow-2xl flex flex-col justify-between text-center transition-all relative">
                 
                 <!-- Status Badge -->
                 <div class="flex justify-center">
                     <span id="display-badge" class="bg-amber-400 text-slate-900 font-extrabold text-[10px] uppercase px-3 py-0.5 rounded-full shadow">NEW LISTING</span>
                 </div>
 
-                <!-- Headline -->
-                <div class="py-1 font-black text-lg tracking-wide leading-tight" id="display-headline">
-                    YOUR DREAM BUILD LOT IN SCENIC LARUE COUNTY!
+                <!-- Headline styled with Script Font -->
+                <div class="py-1 text-2xl tracking-wide leading-tight script-headline" id="display-headline">
+                    Your Dream Build Lot in Scenic LaRue County!
                 </div>
 
                 <!-- Sub-banner / Address Badge -->
@@ -191,13 +221,14 @@
                 </div>
 
                 <!-- Multi-Image Container Canvas -->
-                <div id="image-container" class="w-full h-[280px] my-1 rounded-lg shadow-md overflow-hidden relative border-2 border-white/20 bg-white flex items-center justify-center gap-1 p-1">
+                <div id="image-container" class="w-full h-[240px] my-1 rounded-lg shadow-md overflow-hidden relative border-2 border-white/20 bg-white flex items-center justify-center gap-1 p-1">
                     <span id="placeholder-text" class="text-xs font-semibold text-slate-400">Upload Photos Above</span>
                 </div>
 
-                <!-- Feature Bullets & Extra Info -->
-                <div class="card-bg mx-1 my-2 p-2.5 rounded text-left text-[11px] leading-tight space-y-1 shadow">
-                    <div class="grid grid-cols-2 gap-1 font-semibold text-[10px]">
+                <!-- Description & Features Section -->
+                <div class="card-bg mx-1 my-2 p-2.5 rounded text-left text-[10px] leading-relaxed space-y-1.5 shadow">
+                    <p id="display-description" class="text-slate-800">Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields! Pristine, build-ready lots in a peaceful rural setting with convenient access to nearby amenities, schools, and commuter routes.</p>
+                    <div class="grid grid-cols-2 gap-1 font-semibold text-[10px] border-t border-slate-200/50 pt-1.5">
                         <div>✔ Build-Ready Site</div>
                         <div>✔ <span id="display-school">LaRue County Schools</span></div>
                         <div>✔ Scenic Location</div>
@@ -206,10 +237,11 @@
                 </div>
 
                 <!-- Footer / Contact & Clickable QR Section -->
-                <div class="flex items-center justify-between border-t border-white/10 pt-2 px-1">
+                <div class="flex items-center justify-between border-t border-white/10 pt-2 pb-2 px-1">
                     <div class="text-left">
                         <p class="text-[9px] opacity-80">Listed & Brokered by: Pennington Properties</p>
                         <p class="text-xs font-bold pt-0.5" id="display-agent">Call Patrick Washington at (216) 336-5533</p>
+                        <p class="text-[10px] font-semibold text-blue-200" id="display-email">✉ CWHOMEKY@GMAIL.COM</p>
                     </div>
 
                     <!-- Interactive QR Code Badge -->
@@ -218,6 +250,11 @@
                             <img id="display-qr" src="https://via.placeholder.com/100x100?text=Scan+QR" class="w-12 h-12 object-contain cursor-pointer">
                         </a>
                     </div>
+                </div>
+
+                <!-- BOTTOM CENTER BROKERAGE LOGO (PENNBLACK.png) -->
+                <div class="w-full flex justify-center items-center pb-1 pt-1 border-t border-white/10 mt-auto">
+                    <img id="display-logo" src="https://via.placeholder.com/250x40?text=Pennington+Properties+Logo" class="max-h-8 max-w-[80%] object-contain">
                 </div>
 
             </div>
@@ -241,11 +278,29 @@
         syncField('input-acres', 'display-acres', '📐 Size: ');
         syncField('input-mls', 'display-mls');
         syncField('input-school', 'display-school');
+        syncField('input-description', 'display-description');
         syncField('input-agent', 'display-agent', 'Call ');
+        syncField('input-email', 'display-email', '✉ ');
 
         // Dynamic QR Link Sync
         document.getElementById('input-qr-url').addEventListener('input', (e) => {
             document.getElementById('display-qr-link').href = e.target.value;
+        });
+
+        // Font Upload Engine for Adeptly
+        document.getElementById('font-upload').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const newFont = new FontFace('AdeptlyCustom', `url(${e.target.result})`);
+                    newFont.load().then(function(loadedFont) {
+                        document.fonts.add(loadedFont);
+                        document.getElementById('display-headline').style.fontFamily = "'AdeptlyCustom', 'Great Vibes', cursive";
+                    });
+                };
+                reader.readAsDataURL(file);
+            }
         });
 
         // Multi-Image State Management
@@ -441,6 +496,18 @@
                 const reader = new FileReader();
                 reader.onload = function(e) {
                     document.getElementById('display-qr').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Bottom Logo Upload (PENNBLACK.png)
+        document.getElementById('logo-upload').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('display-logo').src = e.target.result;
                 }
                 reader.readAsDataURL(file);
             }
