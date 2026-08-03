@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Realtor Static Ad Generator</title>
+    <!-- Tailwind CSS for fast, clean styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- html2canvas library to download the HTML block as a pure image -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body class="bg-slate-100 p-6 font-sans">
+
+    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <!-- LEFT COLUMN: Input Controls -->
+        <div class="bg-white p-6 rounded-xl shadow-md space-y-4">
+            <h2 class="text-xl font-bold text-slate-800">Ad Details</h2>
+            
+            <div>
+                <label class="block text-sm font-semibold text-slate-600">Headline</label>
+                <input type="text" id="input-headline" value="YOUR DREAM BUILD LOT IN SCENIC LARUE COUNTY!" class="w-full mt-1 p-2 border rounded-lg text-sm">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-600">Property Address</label>
+                <input type="text" id="input-address" value="Lot 12 Sweet Grass Circle, Hodgenville, KY" class="w-full mt-1 p-2 border rounded-lg text-sm">
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+                <div>
+                    <label class="block text-sm font-semibold text-slate-600">List Price</label>
+                    <input type="text" id="input-price" value="$49,000" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold text-slate-600">Acreage</label>
+                    <input type="text" id="input-acres" value="0.68 AC" class="w-full mt-1 p-2 border rounded-lg text-sm">
+                </div>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-600">Upload Photo / Plat Map</label>
+                <input type="file" id="image-upload" accept="image/*" class="w-full mt-1 text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold text-slate-600">Agent Info & Phone</label>
+                <input type="text" id="input-agent" value="Patrick Washington | (216) 336-5533" class="w-full mt-1 p-2 border rounded-lg text-sm">
+            </div>
+
+            <button onclick="downloadAd()" class="w-full bg-blue-900 text-white py-3 rounded-lg font-bold hover:bg-blue-800 transition">
+                Download Ad Image (Free)
+            </button>
+        </div>
+
+        <!-- RIGHT COLUMN: The Visual Template Preview (What gets exported) -->
+        <div class="flex justify-center items-start">
+            <div id="ad-template" class="w-[450px] bg-blue-900 p-3 rounded-lg shadow-xl flex flex-col justify-between text-center">
+                
+                <!-- Header -->
+                <div class="py-2 text-white font-black text-xl tracking-wide" id="display-headline">
+                    YOUR DREAM BUILD LOT IN SCENIC LARUE COUNTY!
+                </div>
+
+                <!-- Sub-banner / Address Badge -->
+                <div class="bg-white/90 mx-2 py-1 px-3 rounded-md text-slate-900 font-bold text-sm shadow-inner" id="display-address">
+                    Lot 12 Sweet Grass Circle, Hodgenville, KY
+                </div>
+
+                <!-- Price & Acreage Badges -->
+                <div class="flex justify-around my-2 text-xs font-bold text-white">
+                    <span class="bg-blue-950 px-3 py-1 rounded shadow" id="display-price">💲 List Price: $49,000</span>
+                    <span class="bg-blue-950 px-3 py-1 rounded shadow" id="display-acres">📐 Apx Acreage: 0.68 AC</span>
+                </div>
+
+                <!-- Image Container (Unmodified Original Image Sits Here) -->
+                <div class="bg-white p-2 mx-2 rounded shadow-md overflow-hidden h-[260px] flex items-center justify-center relative">
+                    <img id="display-image" src="https://via.placeholder.com/400x250?text=Upload+Plat+Map+Image" class="max-h-full max-w-full object-contain">
+                </div>
+
+                <!-- Description / Bullets -->
+                <div class="bg-white mx-2 my-2 p-2 rounded text-left text-slate-700 text-[11px] leading-tight space-y-1">
+                    <p><b>Remarks:</b> Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields. Peaceful rural setting with convenient access to amenities and schools.</p>
+                    <div class="grid grid-cols-2 gap-1 pt-1 font-semibold text-[10px] text-slate-800 border-t">
+                        <div>✔ Build-Ready Site</div>
+                        <div>✔ Scenic Larue County</div>
+                        <div>✔ Larue County Schools</div>
+                        <div>✔ Magnolia Fields Sub</div>
+                    </div>
+                </div>
+
+                <!-- Footer / Contact Info -->
+                <div class="text-white text-xs font-semibold pb-1">
+                    <p class="text-[10px] text-blue-200">Listed & Brokered by: Pennington Properties</p>
+                    <p class="text-sm font-bold pt-1" id="display-agent">Call Patrick Washington at (216) 336-5533</p>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Logic to Link Inputs and Handle Instant Download -->
+    <script>
+        // Live text sync
+        document.getElementById('input-headline').addEventListener('input', (e) => {
+            document.getElementById('display-headline').innerText = e.target.value;
+        });
+        document.getElementById('input-address').addEventListener('input', (e) => {
+            document.getElementById('display-address').innerText = e.target.value;
+        });
+        document.getElementById('input-price').addEventListener('input', (e) => {
+            document.getElementById('display-price').innerText = "💲 List Price: " + e.target.value;
+        });
+        document.getElementById('input-acres').addEventListener('input', (e) => {
+            document.getElementById('display-acres').innerText = "📐 Apx Acreage: " + e.target.value;
+        });
+        document.getElementById('input-agent').addEventListener('input', (e) => {
+            document.getElementById('display-agent').innerText = "Call " + e.target.value;
+        });
+
+        // Handle Image Upload without distortion (100% exact pixels kept)
+        document.getElementById('image-upload').addEventListener('change', function(event) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('display-image').src = e.target.result;
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Download Function using html2canvas
+        function downloadAd() {
+            const element = document.getElementById('ad-template');
+            html2canvas(element, { scale: 2 }).then(canvas => {
+                const link = document.createElement('a');
+                link.download = 'real-estate-static-ad.png';
+                link.href = canvas.toDataURL('image/png');
+                link.click();
+            });
+        }
+    </script>
+</body>
+</html>
