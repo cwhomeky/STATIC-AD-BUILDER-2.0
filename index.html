@@ -1,11 +1,11 @@
 
 
-<!DOCTYPE html>
+<<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Pro Realtor Static Ad Generator</title>
+    <title>Pro Realtor Universal Ad Studio</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- html2canvas -->
@@ -46,260 +46,190 @@
             border-radius: 9999px;
             border: 2px solid rgba(255, 255, 255, 0.3);
             box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.3);
+        }
+
+        .draggable-element {
+            cursor: move;
             transition: transform 0.05s ease-out;
+            user-select: none;
         }
     </style>
 </head>
 <body class="bg-slate-100 p-4 md:p-8 font-sans">
 
-    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
         
-        <!-- LEFT COLUMN: Controls & Input Form (5 cols) -->
+        <!-- LEFT COLUMN: Universal Controls & Input Form (5 cols) -->
         <div class="lg:col-span-5 bg-white p-6 rounded-xl shadow-md space-y-4 max-h-[90vh] overflow-y-auto">
-            <h2 class="text-2xl font-bold text-slate-800 border-b pb-2">Ad Control Panel</h2>
+            <h2 class="text-2xl font-bold text-slate-800 border-b pb-2">Universal Ad Control Panel</h2>
             
-            <!-- Preset & Format Controls -->
+            <!-- 1. Canvas Aspect Ratio & Themes -->
             <div class="space-y-2">
-                <label class="block text-xs font-bold uppercase text-slate-500">1. Select Aspect Ratio</label>
+                <label class="block text-xs font-bold uppercase text-slate-500">1. Aspect Ratio & Theme</label>
                 <div class="grid grid-cols-3 gap-2">
                     <button onclick="setFormat('feed')" class="py-2 text-xs font-bold border rounded-lg hover:bg-slate-50 focus:bg-blue-900 focus:text-white">Feed (1:1)</button>
                     <button onclick="setFormat('story')" class="py-2 text-xs font-bold border rounded-lg hover:bg-slate-50 focus:bg-blue-900 focus:text-white">Story (9:16)</button>
                     <button onclick="setFormat('flyer')" class="py-2 text-xs font-bold border rounded-lg hover:bg-slate-50 focus:bg-blue-900 focus:text-white">Flyer (8.5x11)</button>
                 </div>
-            </div>
-
-            <div class="space-y-2">
-                <label class="block text-xs font-bold uppercase text-slate-500">2. Theme Style & Fonts</label>
-                <div class="grid grid-cols-2 gap-2">
+                <div class="grid grid-cols-2 gap-2 pt-1">
                     <button onclick="setTheme('light')" class="py-2 text-xs font-bold border rounded-lg bg-blue-900 text-white">Classic Navy</button>
                     <button onclick="setTheme('dark')" class="py-2 text-xs font-bold border rounded-lg bg-slate-900 text-white">Modern Dark</button>
                 </div>
+            </div>
 
-                <div class="pt-2 space-y-2">
+            <!-- 2. Custom Fonts Engine -->
+            <div class="space-y-2 border-t pt-2">
+                <label class="block text-xs font-bold uppercase text-slate-500">2. Font File Uploads</label>
+                <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600">Upload Headline Font (Adeptly.otf / .ttf)</label>
-                        <input type="file" id="font-upload" accept=".otf,.ttf,.woff,.woff2" class="w-full mt-1 text-xs text-slate-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700">
+                        <label class="block text-[10px] font-semibold text-slate-600">Headline (Adeptly)</label>
+                        <input type="file" id="font-upload" accept=".otf,.ttf,.woff,.woff2" class="w-full text-xs text-slate-500 file:mr-1 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[10px] file:bg-blue-50">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-600">Upload Body Font (Century.otf / .ttf)</label>
-                        <input type="file" id="body-font-upload" accept=".otf,.ttf,.woff,.woff2" class="w-full mt-1 text-xs text-slate-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700">
+                        <label class="block text-[10px] font-semibold text-slate-600">Body (Century)</label>
+                        <input type="file" id="body-font-upload" accept=".otf,.ttf,.woff,.woff2" class="w-full text-xs text-slate-500 file:mr-1 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[10px] file:bg-blue-50">
                     </div>
                 </div>
             </div>
 
-            <!-- MLS DATA AUTO-FILL ENGINE -->
+            <!-- 3. MLS Auto-Fill Box -->
             <hr>
             <div class="bg-blue-50 p-3 rounded-lg border border-blue-200 space-y-2">
                 <label class="block text-xs font-bold uppercase text-blue-900">⚡ MLS Import / Auto-Fill Box</label>
-                <p class="text-[11px] text-slate-600">Paste your raw MLS listing copy here to automatically extract Lot Number, City, State, Zip, Price, Acreage, MLS #, and School District.</p>
-                <textarea id="mls-raw-input" rows="3" placeholder="Paste MLS details here (e.g. Lot 12, Hodgenville, KY 42748. Price: $49,000, 0.68 Acres, MLS #1234567, LaRue County Schools...)" class="w-full p-2 border rounded-lg text-xs bg-white"></textarea>
-                <button onclick="parseMLSData()" class="w-full bg-blue-900 text-white py-2 rounded-lg font-bold hover:bg-blue-800 transition text-xs shadow-sm">
+                <textarea id="mls-raw-input" rows="2" placeholder="Paste MLS details here..." class="w-full p-2 border rounded-lg text-xs bg-white"></textarea>
+                <button onclick="parseMLSData()" class="w-full bg-blue-900 text-white py-1.5 rounded-lg font-bold hover:bg-blue-800 transition text-xs shadow-sm">
                     Auto-Populate Ad Fields
                 </button>
             </div>
 
-            <!-- Property Details -->
+            <!-- 4. Element-by-Element Granular Adjuster -->
             <hr>
-            <div class="space-y-3">
-                <label class="block text-xs font-bold uppercase text-slate-500">3. Property Information</label>
+            <h3 class="text-xs font-bold uppercase text-slate-700">4. Granular Element Controls</h3>
 
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600">Status Badge (Optional)</label>
-                    <input type="text" id="input-badge" value="NEW LISTING" class="w-full mt-1 p-2 border rounded-lg text-xs">
+            <!-- Badge Adjuster -->
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-700">Status Badge</span>
+                    <input type="text" id="input-badge" value="NEW LISTING" class="p-1 border rounded text-xs w-1/2">
                 </div>
-
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600">Headline</label>
-                    <input type="text" id="input-headline" value="Your Dream Build Lot in Scenic LaRue County!" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                <div class="grid grid-cols-3 gap-2 text-[10px]">
+                    <div><span>Scale:</span><input type="range" id="badge-scale" min="50" max="200" value="100" class="w-full accent-blue-900"></div>
+                    <div><span>Shift X:</span><input type="range" id="badge-x" min="-150" max="150" value="0" class="w-full accent-blue-900"></div>
+                    <div><span>Shift Y:</span><input type="range" id="badge-y" min="-150" max="150" value="0" class="w-full accent-blue-900"></div>
                 </div>
+            </div>
 
-                <!-- DEDICATED LOT / CITY / STATE / ZIP ADDRESS BOX -->
-                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-2">
-                    <label class="block text-xs font-bold uppercase text-slate-700">Property Address (Lot, City, State, Zip Only)</label>
-                    <input type="text" id="input-address" value="Lot 12, Hodgenville, KY 42748" class="w-full p-2 border rounded-lg text-xs bg-white">
+            <!-- Headline Adjuster -->
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-700">Headline</span>
+                    <input type="text" id="input-headline" value="Your Dream Build Lot in Scenic LaRue County!" class="p-1 border rounded text-xs w-2/3">
                 </div>
+                <div class="grid grid-cols-3 gap-2 text-[10px]">
+                    <div><span>Font Size:</span><input type="range" id="headline-scale" min="12" max="48" value="24" class="w-full accent-blue-900"></div>
+                    <div><span>Shift X:</span><input type="range" id="headline-x" min="-150" max="150" value="0" class="w-full accent-blue-900"></div>
+                    <div><span>Shift Y:</span><input type="range" id="headline-y" min="-150" max="150" value="0" class="w-full accent-blue-900"></div>
+                </div>
+            </div>
 
+            <!-- Address Banner Adjuster -->
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-2">
+                <div class="flex justify-between items-center">
+                    <span class="text-xs font-bold text-slate-700">Address Banner</span>
+                    <input type="text" id="input-address" value="Lot 12, Hodgenville, KY 42748" class="p-1 border rounded text-xs w-2/3">
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-[10px]">
+                    <div><span>Font Size:</span><input type="range" id="address-scale" min="8" max="24" value="12" class="w-full accent-blue-900"></div>
+                    <div><span>Shift X:</span><input type="range" id="address-x" min="-150" max="150" value="0" class="w-full accent-blue-900"></div>
+                    <div><span>Shift Y:</span><input type="range" id="address-y" min="-150" max="150" value="0" class="w-full accent-blue-900"></div>
+                </div>
+            </div>
+
+            <!-- Price & Specs Adjuster -->
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-2">
                 <div class="grid grid-cols-2 gap-2">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600">List Price</label>
-                        <input type="text" id="input-price" value="$49,000" class="w-full mt-1 p-2 border rounded-lg text-xs">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600">Acreage / Size</label>
-                        <input type="text" id="input-acres" value="0.68 AC" class="w-full mt-1 p-2 border rounded-lg text-xs">
-                    </div>
+                    <input type="text" id="input-price" value="$49,000" class="p-1 border rounded text-xs">
+                    <input type="text" id="input-acres" value="0.68 AC" class="p-1 border rounded text-xs">
                 </div>
-
-                <div class="grid grid-cols-2 gap-2">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600">MLS #</label>
-                        <input type="text" id="input-mls" value="MLS #1234567" class="w-full mt-1 p-2 border rounded-lg text-xs">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-600">School District</label>
-                        <input type="text" id="input-school" value="LaRue County Schools" class="w-full mt-1 p-2 border rounded-lg text-xs">
-                    </div>
+                <div class="grid grid-cols-3 gap-2 text-[10px]">
+                    <div><span>Scale:</span><input type="range" id="specs-scale" min="50" max="200" value="100" class="w-full accent-blue-900"></div>
+                    <div><span>Shift X:</span><input type="range" id="specs-x" min="-150" max="150" value="0" class="w-full accent-blue-900"></div>
+                    <div><span>Shift Y:</span><input type="range" id="specs-y" min="-150" max="150" value="0" class="w-full accent-blue-900"></div>
                 </div>
+            </div>
 
-                <!-- PROPERTY DESCRIPTION TEXTAREA -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600">Property Description / Selling Points</label>
-                    <textarea id="input-description" rows="3" class="w-full mt-1 p-2 border rounded-lg text-xs">Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields! Pristine, build-ready lots in a peaceful rural setting with convenient access to nearby amenities, schools, and commuter routes.</textarea>
-                </div>
-
-                <!-- MULTI-IMAGE UPLOAD -->
-                <div>
-                    <label class="block text-xs font-semibold text-slate-600">Upload Main Photos / Plat Maps (Multiple Allowed)</label>
-                    <input type="file" id="image-upload" accept="image/*" multiple class="w-full mt-1 text-xs text-slate-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700">
-                </div>
-
-                <!-- UPLOADED IMAGES MANAGEMENT LIST -->
+            <!-- Photos Container Adjuster -->
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-2">
+                <label class="block text-xs font-bold text-slate-700">Main Photo Canvas Container</label>
+                <input type="file" id="image-upload" accept="image/*" multiple class="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[10px] file:bg-blue-50">
                 <div id="image-list" class="flex flex-wrap gap-2 pt-1"></div>
+                <div class="grid grid-cols-3 gap-2 text-[10px]">
+                    <div><span>Container Height:</span><input type="range" id="photo-height" min="100" max="400" value="240" class="w-full accent-blue-900"></div>
+                    <div><span>Active Scale:</span><input type="range" id="input-scale" min="10" max="300" value="100" class="w-full accent-blue-900"></div>
+                    <div><span>Active Shift X:</span><input type="range" id="input-pos-x" min="-200" max="200" value="0" class="w-full accent-blue-900"></div>
+                </div>
+            </div>
 
-                <!-- MANUAL PHOTO SIZING & POSITION CONTROLS FOR SELECTED MAIN IMAGE -->
-                <div class="bg-slate-50 p-3 rounded-lg border border-slate-200 space-y-3">
-                    <label class="block text-xs font-bold uppercase text-slate-600">Main Photo Controls (<span id="active-photo-label">Select Photo Above</span>)</label>
+            <!-- Description & Features Adjuster -->
+            <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-2">
+                <span class="text-xs font-bold text-slate-700">Description Box</span>
+                <textarea id="input-description" rows="2" class="w-full p-1 border rounded text-xs">Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields!</textarea>
+                <div class="grid grid-cols-3 gap-2 text-[10px]">
+                    <div><span>Font Size:</span><input type="range" id="desc-scale" min="6" max="18" value="10" class="w-full accent-blue-900"></div>
+                    <div><span>Shift X:</span><input type="range" id="desc-x" min="-150" max="150" value="0" class="w-full accent-blue-900"></div>
+                    <div><span>Shift Y:</span><input type="range" id="desc-y" min="-150" max="150" value="0" class="w-full accent-blue-900"></div>
+                </div>
+            </div>
 
-                    <div>
-                        <div class="flex justify-between text-[11px] text-slate-600 font-semibold mb-1">
-                            <span>Image Scale Size:</span>
-                            <span id="scale-val" class="text-blue-900 font-bold">100%</span>
-                        </div>
-                        <input type="range" id="input-scale" min="10" max="300" value="100" class="w-full accent-blue-900">
-                    </div>
+            <!-- Section 4 Controls (Headshot, Contact, QR, Logo) -->
+            <div class="bg-amber-50 p-3 rounded-lg border border-amber-200 space-y-3">
+                <label class="block text-xs font-bold uppercase text-amber-900">Footer / Section 4 Adjuster</label>
 
-                    <div>
-                        <div class="flex justify-between text-[11px] text-slate-600 font-semibold mb-1">
-                            <span>Horizontal Shift (X):</span>
-                            <span id="pos-x-val" class="text-blue-900 font-bold">0px</span>
-                        </div>
-                        <input type="range" id="input-pos-x" min="-200" max="200" value="0" class="w-full accent-blue-900">
-                    </div>
-
-                    <div>
-                        <div class="flex justify-between text-[11px] text-slate-600 font-semibold mb-1">
-                            <span>Vertical Shift (Y):</span>
-                            <span id="pos-y-val" class="text-blue-900 font-bold">0px</span>
-                        </div>
-                        <input type="range" id="input-pos-y" min="-200" max="200" value="0" class="w-full accent-blue-900">
-                    </div>
-
-                    <div class="flex gap-2">
-                        <button onclick="resetActiveImageTransform()" class="w-1/2 py-1 text-xs font-bold border rounded bg-white hover:bg-slate-100 text-slate-700">
-                            Reset Selected
-                        </button>
-                        <button onclick="removeActiveImage()" class="w-1/2 py-1 text-xs font-bold border rounded bg-rose-50 hover:bg-rose-100 text-rose-700">
-                            Remove Selected
-                        </button>
+                <!-- Headshot -->
+                <div>
+                    <label class="block text-[11px] font-bold text-amber-900">Headshot Image</label>
+                    <input type="file" id="headshot-upload" accept="image/*" class="w-full text-xs text-slate-500 file:mr-1 file:py-0.5 file:px-2 file:border-0 file:text-[10px] file:bg-white">
+                    <div class="grid grid-cols-3 gap-2 text-[10px] pt-1">
+                        <div><span>Scale:</span><input type="range" id="input-hs-scale" min="10" max="300" value="100" class="w-full accent-amber-700"></div>
+                        <div><span>Shift X:</span><input type="range" id="input-hs-pos-x" min="-150" max="150" value="0" class="w-full accent-amber-700"></div>
+                        <div><span>Shift Y:</span><input type="range" id="input-hs-pos-y" min="-150" max="150" value="0" class="w-full accent-amber-700"></div>
                     </div>
                 </div>
 
-                <!-- FULLY ADJUSTABLE SECTION 4: BRANDING, CONTACT & LOGOS -->
-                <hr>
-                <div class="bg-amber-50 p-3 rounded-lg border border-amber-200 space-y-4">
-                    <label class="block text-xs font-bold uppercase text-amber-900 border-b border-amber-200 pb-1">4. Fully Adjustable Section 4 Controls</label>
-
-                    <!-- A. HEADSHOT CONTROLS -->
-                    <div class="space-y-2">
-                        <label class="block text-xs font-bold uppercase text-amber-900">A. Headshot Controls</label>
-                        <input type="file" id="headshot-upload" accept="image/*" class="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-white file:text-amber-800">
-                        <div class="grid grid-cols-3 gap-2 text-[11px]">
-                            <div>
-                                <span class="font-semibold text-slate-600">Scale:</span>
-                                <input type="range" id="input-hs-scale" min="10" max="300" value="100" class="w-full accent-amber-700">
-                            </div>
-                            <div>
-                                <span class="font-semibold text-slate-600">Shift X:</span>
-                                <input type="range" id="input-hs-pos-x" min="-150" max="150" value="0" class="w-full accent-amber-700">
-                            </div>
-                            <div>
-                                <span class="font-semibold text-slate-600">Shift Y:</span>
-                                <input type="range" id="input-hs-pos-y" min="-150" max="150" value="0" class="w-full accent-amber-700">
-                            </div>
-                        </div>
+                <!-- Contact Text -->
+                <div>
+                    <label class="block text-[11px] font-bold text-amber-900">Contact Text Block</label>
+                    <input type="text" id="input-agent" value="Patrick Washington | (216) 336-5533" class="w-full p-1 border rounded text-xs bg-white mb-1">
+                    <input type="email" id="input-email" value="CWHOMEKY@GMAIL.COM" class="w-full p-1 border rounded text-xs bg-white mb-1">
+                    <div class="grid grid-cols-3 gap-2 text-[10px]">
+                        <div><span>Font Size:</span><input type="range" id="input-txt-size" min="8" max="24" value="12" class="w-full accent-amber-700"></div>
+                        <div><span>Shift X:</span><input type="range" id="input-txt-pos-x" min="-150" max="150" value="0" class="w-full accent-amber-700"></div>
+                        <div><span>Shift Y:</span><input type="range" id="input-txt-pos-y" min="-150" max="150" value="0" class="w-full accent-amber-700"></div>
                     </div>
-
-                    <!-- B. CONTACT INFO TEXT CONTROLS -->
-                    <div class="space-y-2 border-t border-amber-200 pt-2">
-                        <label class="block text-xs font-bold uppercase text-amber-900">B. Contact Details & Text Adjustments</label>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600">Agent Info & Phone</label>
-                            <input type="text" id="input-agent" value="Patrick Washington | (216) 336-5533" class="w-full p-2 border rounded-lg text-xs bg-white">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-600">Agent Email</label>
-                            <input type="email" id="input-email" value="CWHOMEKY@GMAIL.COM" class="w-full p-2 border rounded-lg text-xs bg-white">
-                        </div>
-                        <div class="grid grid-cols-3 gap-2 text-[11px]">
-                            <div>
-                                <span class="font-semibold text-slate-600">Text Size:</span>
-                                <input type="range" id="input-txt-size" min="8" max="24" value="12" class="w-full accent-amber-700">
-                            </div>
-                            <div>
-                                <span class="font-semibold text-slate-600">Text Shift X:</span>
-                                <input type="range" id="input-txt-pos-x" min="-150" max="150" value="0" class="w-full accent-amber-700">
-                            </div>
-                            <div>
-                                <span class="font-semibold text-slate-600">Text Shift Y:</span>
-                                <input type="range" id="input-txt-pos-y" min="-150" max="150" value="0" class="w-full accent-amber-700">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- C. QR CODE CONTROLS -->
-                    <div class="space-y-2 border-t border-amber-200 pt-2">
-                        <label class="block text-xs font-bold uppercase text-amber-900">C. QR Code Controls</label>
-                        <div class="grid grid-cols-2 gap-2">
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-600">Upload QR Image</label>
-                                <input type="file" id="qr-upload" accept="image/*" class="w-full text-xs text-slate-500 file:mr-1 file:py-1 file:px-2 file:rounded-md file:border-0 file:text-[10px] file:bg-white">
-                            </div>
-                            <div>
-                                <label class="block text-[11px] font-semibold text-slate-600">QR URL Link</label>
-                                <input type="text" id="input-qr-url" value="https://claudewashington.realtor/" class="w-full p-1.5 border rounded-lg text-xs bg-white">
-                            </div>
-                        </div>
-                        <div class="grid grid-cols-3 gap-2 text-[11px]">
-                            <div>
-                                <span class="font-semibold text-slate-600">Scale:</span>
-                                <input type="range" id="input-qr-scale" min="10" max="300" value="100" class="w-full accent-amber-700">
-                            </div>
-                            <div>
-                                <span class="font-semibold text-slate-600">Shift X:</span>
-                                <input type="range" id="input-qr-pos-x" min="-150" max="150" value="0" class="w-full accent-amber-700">
-                            </div>
-                            <div>
-                                <span class="font-semibold text-slate-600">Shift Y:</span>
-                                <input type="range" id="input-qr-pos-y" min="-150" max="150" value="0" class="w-full accent-amber-700">
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- D. BROKERAGE LOGO CONTROLS -->
-                    <div class="space-y-2 border-t border-amber-200 pt-2">
-                        <label class="block text-xs font-bold uppercase text-amber-900">D. Brokerage Logo Controls (PENNBLACK.png)</label>
-                        <input type="file" id="logo-upload" accept="image/*" class="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-white file:text-amber-800">
-                        <div class="grid grid-cols-3 gap-2 text-[11px]">
-                            <div>
-                                <span class="font-semibold text-slate-600">Logo Scale:</span>
-                                <input type="range" id="input-logo-scale" min="10" max="300" value="100" class="w-full accent-amber-700">
-                            </div>
-                            <div>
-                                <span class="font-semibold text-slate-600">Shift X:</span>
-                                <input type="range" id="input-logo-pos-x" min="-150" max="150" value="0" class="w-full accent-amber-700">
-                            </div>
-                            <div>
-                                <span class="font-semibold text-slate-600">Shift Y:</span>
-                                <input type="range" id="input-logo-pos-y" min="-150" max="150" value="0" class="w-full accent-amber-700">
-                            </div>
-                        </div>
-                    </div>
-
-                    <button onclick="resetSection4Transforms()" class="w-full py-1.5 text-xs font-bold border rounded bg-white hover:bg-slate-100 text-slate-700">
-                        Reset All Section 4 Adjustments
-                    </button>
                 </div>
 
+                <!-- QR Code -->
+                <div>
+                    <label class="block text-[11px] font-bold text-amber-900">QR Code</label>
+                    <input type="file" id="qr-upload" accept="image/*" class="w-full text-xs text-slate-500 file:mr-1 file:py-0.5 file:px-2 file:border-0 file:text-[10px] file:bg-white mb-1">
+                    <input type="text" id="input-qr-url" value="https://claudewashington.realtor/" class="w-full p-1 border rounded text-xs bg-white mb-1">
+                    <div class="grid grid-cols-3 gap-2 text-[10px]">
+                        <div><span>Scale:</span><input type="range" id="input-qr-scale" min="10" max="300" value="100" class="w-full accent-amber-700"></div>
+                        <div><span>Shift X:</span><input type="range" id="input-qr-pos-x" min="-150" max="150" value="0" class="w-full accent-amber-700"></div>
+                        <div><span>Shift Y:</span><input type="range" id="input-qr-pos-y" min="-150" max="150" value="0" class="w-full accent-amber-700"></div>
+                    </div>
+                </div>
+
+                <!-- Brokerage Logo -->
+                <div>
+                    <label class="block text-[11px] font-bold text-amber-900">Brokerage Logo (PENNBLACK.png)</label>
+                    <input type="file" id="logo-upload" accept="image/*" class="w-full text-xs text-slate-500 file:mr-1 file:py-0.5 file:px-2 file:border-0 file:text-[10px] file:bg-white mb-1">
+                    <div class="grid grid-cols-3 gap-2 text-[10px]">
+                        <div><span>Scale:</span><input type="range" id="input-logo-scale" min="10" max="300" value="100" class="w-full accent-amber-700"></div>
+                        <div><span>Shift X:</span><input type="range" id="input-logo-pos-x" min="-150" max="150" value="0" class="w-full accent-amber-700"></div>
+                        <div><span>Shift Y:</span><input type="range" id="input-logo-pos-y" min="-150" max="150" value="0" class="w-full accent-amber-700"></div>
+                    </div>
+                </div>
             </div>
 
             <button onclick="downloadAd()" class="w-full bg-emerald-600 text-white py-3 rounded-lg font-bold hover:bg-emerald-700 transition text-sm shadow-md">
@@ -309,38 +239,38 @@
 
         <!-- RIGHT COLUMN: Interactive Live Canvas Preview (7 cols) -->
         <div class="lg:col-span-7 flex flex-col items-center justify-start min-h-[600px] bg-slate-200 p-6 rounded-xl border border-dashed border-slate-400">
-            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Live Canvas Preview</span>
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Live Interactive Canvas</span>
             
             <div id="ad-template" class="format-feed theme-light p-4 rounded-lg shadow-2xl flex flex-col justify-between text-center transition-all relative century-body overflow-hidden">
                 
-                <!-- Status Badge -->
-                <div class="flex justify-center">
+                <!-- Status Badge Wrapper -->
+                <div id="badge-wrapper" class="flex justify-center draggable-element">
                     <span id="display-badge" class="bg-amber-400 text-slate-900 font-extrabold text-[10px] uppercase px-3 py-0.5 rounded-full shadow tracking-wider">NEW LISTING</span>
                 </div>
 
-                <!-- Headline styled exclusively with Script Font (Adeptly) -->
-                <div class="py-1 text-2xl tracking-wide leading-tight script-headline" id="display-headline">
+                <!-- Headline Wrapper -->
+                <div id="headline-wrapper" class="py-1 text-2xl tracking-wide leading-tight script-headline draggable-element" id="display-headline">
                     Your Dream Build Lot in Scenic LaRue County!
                 </div>
 
-                <!-- Sub-banner / Address Badge -->
-                <div class="card-bg mx-2 py-1.5 px-3 rounded-md font-bold text-xs shadow-md tracking-wide" id="display-address">
+                <!-- Address Banner Wrapper -->
+                <div id="address-wrapper" class="card-bg mx-2 py-1.5 px-3 rounded-md font-bold text-xs shadow-md tracking-wide draggable-element" id="display-address">
                     Lot 12, Hodgenville, KY 42748
                 </div>
 
-                <!-- Price & Spec Badges -->
-                <div class="flex justify-around my-2 text-[11px] font-bold">
+                <!-- Specs Wrapper -->
+                <div id="specs-wrapper" class="flex justify-around my-2 text-[11px] font-bold draggable-element">
                     <span class="bg-black/20 px-2.5 py-1 rounded shadow" id="display-price">💲 Price: $49,000</span>
                     <span class="bg-black/20 px-2.5 py-1 rounded shadow" id="display-acres">📐 Size: 0.68 AC</span>
                 </div>
 
-                <!-- Multi-Image Container Canvas -->
+                <!-- Main Photo Container -->
                 <div id="image-container" class="w-full h-[240px] my-1 rounded-lg shadow-md overflow-hidden relative border-2 border-white/20 bg-white flex items-center justify-center gap-1 p-1">
                     <span id="placeholder-text" class="text-xs font-semibold text-slate-400">Upload Photos Above</span>
                 </div>
 
-                <!-- Description & Features Section -->
-                <div class="card-bg mx-1 my-2 p-2.5 rounded text-left text-[10px] leading-relaxed space-y-1.5 shadow">
+                <!-- Description & Features Wrapper -->
+                <div id="desc-wrapper" class="card-bg mx-1 my-2 p-2.5 rounded text-left text-[10px] leading-relaxed space-y-1.5 shadow draggable-element">
                     <p id="display-description" class="text-slate-800">Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields! Pristine, build-ready lots in a peaceful rural setting with convenient access to nearby amenities, schools, and commuter routes.</p>
                     <div class="grid grid-cols-2 gap-1 font-semibold text-[10px] border-t border-slate-200/50 pt-1.5">
                         <div>✔ Build-Ready Site</div>
@@ -350,31 +280,30 @@
                     </div>
                 </div>
 
-                <!-- SECTION 4: FULLY ADJUSTABLE FOOTER LAYOUT -->
+                <!-- Footer Section (Headshot, Contact, QR) -->
                 <div class="flex items-center justify-between border-t border-white/10 pt-2 pb-2 px-1 gap-2 relative">
-                    
-                    <!-- Headshot Container -->
-                    <div class="w-16 h-16 flex-shrink-0 flex items-center justify-center cursor-move" id="headshot-wrapper">
+                    <!-- Headshot Wrapper -->
+                    <div class="w-16 h-16 flex-shrink-0 flex items-center justify-center draggable-element" id="headshot-wrapper">
                         <img id="display-headshot" src="https://via.placeholder.com/150x150?text=Headshot" class="w-full h-full headshot-smooth pointer-events-none" alt="Patrick Washington">
                     </div>
 
-                    <!-- Contact Details Text Wrapper -->
-                    <div id="contact-text-wrapper" class="text-left cursor-move transition-transform duration-75">
+                    <!-- Contact Details Wrapper -->
+                    <div id="contact-text-wrapper" class="text-left draggable-element">
                         <p class="text-[9px] opacity-80">Listed & Brokered by: Pennington Properties</p>
                         <p class="text-xs font-bold pt-0.5" id="display-agent">Call Patrick Washington at (216) 336-5533</p>
                         <p class="text-[10px] font-semibold text-blue-200" id="display-email">✉ CWHOMEKY@GMAIL.COM</p>
                     </div>
 
-                    <!-- Interactive QR Code Badge Wrapper -->
-                    <div id="qr-wrapper" class="bg-white p-1 rounded-md shadow-md flex-shrink-0 ml-1 cursor-move transition-transform duration-75">
+                    <!-- QR Code Wrapper -->
+                    <div id="qr-wrapper" class="bg-white p-1 rounded-md shadow-md flex-shrink-0 ml-1 draggable-element">
                         <a id="display-qr-link" href="https://claudewashington.realtor/" target="_blank" title="Click to Visit Website">
                             <img id="display-qr" src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https://claudewashington.realtor/" class="w-11 h-11 object-contain pointer-events-none" alt="Claude Washington Realtor QR Code">
                         </a>
                     </div>
                 </div>
 
-                <!-- BOTTOM CENTER BROKERAGE LOGO (PENNBLACK.png) -->
-                <div id="logo-wrapper" class="w-full flex justify-center items-center pb-1 pt-1 border-t border-white/10 mt-auto cursor-move transition-transform duration-75">
+                <!-- Brokerage Logo Wrapper -->
+                <div id="logo-wrapper" class="w-full flex justify-center items-center pb-1 pt-1 border-t border-white/10 mt-auto draggable-element">
                     <img id="display-logo" src="https://via.placeholder.com/250x40?text=Pennington+Properties+Logo" class="max-h-8 max-w-[80%] object-contain pointer-events-none">
                 </div>
 
@@ -385,25 +314,26 @@
 
     <!-- JavaScript Engine -->
     <script>
-        // Sync Input Fields to Live Canvas
+        // Sync Basic Inputs
         const syncField = (inputId, displayId, prefix = '') => {
-            document.getElementById(inputId).addEventListener('input', (e) => {
-                document.getElementById(displayId).innerText = prefix + e.target.value;
-            });
+            const input = document.getElementById(inputId);
+            if (input) {
+                input.addEventListener('input', (e) => {
+                    document.getElementById(displayId).innerText = prefix + e.target.value;
+                });
+            }
         };
 
         syncField('input-badge', 'display-badge');
-        syncField('input-headline', 'display-headline');
+        syncField('input-headline', 'headline-wrapper');
         syncField('input-address', 'display-address');
         syncField('input-price', 'display-price', '💲 Price: ');
         syncField('input-acres', 'display-acres', '📐 Size: ');
-        syncField('input-mls', 'display-mls');
-        syncField('input-school', 'display-school');
         syncField('input-description', 'display-description');
         syncField('input-agent', 'display-agent', 'Call ');
         syncField('input-email', 'display-email', '✉ ');
 
-        // MLS AUTO-FILL PARSER LOGIC
+        // MLS Auto-Fill Logic
         function parseMLSData() {
             const rawText = document.getElementById('mls-raw-input').value;
             if (!rawText.trim()) return;
@@ -415,10 +345,7 @@
             let addressFormatted = lotNum;
 
             if (cszMatch) {
-                const city = cszMatch[1].trim();
-                const state = cszMatch[2].trim();
-                const zip = cszMatch[3].trim();
-                addressFormatted = `${lotNum}, ${city}, ${state} ${zip}`;
+                addressFormatted = `${lotNum}, ${cszMatch[1].trim()}, ${cszMatch[2].trim()} ${cszMatch[3].trim()}`;
             }
 
             document.getElementById('input-address').value = addressFormatted;
@@ -436,31 +363,71 @@
                 document.getElementById('display-acres').innerText = '📐 Size: ' + acresMatch[0].toUpperCase();
             }
 
-            const mlsMatch = rawText.match(/(mls\s*#?\s*:?\s*)(\d+)/i);
-            if (mlsMatch) {
-                const mlsVal = 'MLS #' + mlsMatch[2];
-                document.getElementById('input-mls').value = mlsVal;
-                document.getElementById('display-mls').innerText = mlsVal;
-            }
-
-            const schoolMatch = rawText.match(/([A-Za-z\s]+(County|City)?\s*Schools)/i);
-            if (schoolMatch) {
-                document.getElementById('input-school').value = schoolMatch[0].trim();
-                document.getElementById('display-school').innerText = schoolMatch[0].trim();
-            }
-
             if (rawText.length > 50) {
                 document.getElementById('input-description').value = rawText.trim();
                 document.getElementById('display-description').innerText = rawText.trim();
             }
         }
 
-        // Dynamic QR Link Sync
-        document.getElementById('input-qr-url').addEventListener('input', (e) => {
-            document.getElementById('display-qr-link').href = e.target.value;
+        // Generic Element Transform Engine
+        function attachTransform(sliderScaleId, sliderXId, sliderYId, targetElementId, isFontSize = false) {
+            let scale = isFontSize ? 24 : 100, x = 0, y = 0;
+            const target = document.getElementById(targetElementId);
+
+            const apply = () => {
+                if (isFontSize) {
+                    target.style.fontSize = `${scale}px`;
+                    target.style.transform = `translate(${x}px, ${y}px)`;
+                } else {
+                    target.style.transform = `translate(${x}px, ${y}px) scale(${scale / 100})`;
+                }
+            };
+
+            document.getElementById(sliderScaleId).addEventListener('input', (e) => { scale = e.target.value; apply(); });
+            document.getElementById(sliderXId).addEventListener('input', (e) => { x = e.target.value; apply(); });
+            document.getElementById(sliderYId).addEventListener('input', (e) => { y = e.target.value; apply(); });
+
+            // Mouse Drag Support
+            let isDragging = false, startX, startY;
+            target.addEventListener('mousedown', (e) => {
+                isDragging = true;
+                startX = e.clientX - x;
+                startY = e.clientY - y;
+                const onMouseMove = (moveEvent) => {
+                    if (!isDragging) return;
+                    x = moveEvent.clientX - startX;
+                    y = moveEvent.clientY - startY;
+                    document.getElementById(sliderXId).value = x;
+                    document.getElementById(sliderYId).value = y;
+                    apply();
+                };
+                const onMouseUp = () => {
+                    isDragging = false;
+                    window.removeEventListener('mousemove', onMouseMove);
+                    window.removeEventListener('mouseup', onMouseUp);
+                };
+                window.addEventListener('mousemove', onMouseMove);
+                window.addEventListener('mouseup', onMouseUp);
+            });
+        }
+
+        // Bind Controls to Template Elements
+        attachTransform('badge-scale', 'badge-x', 'badge-y', 'badge-wrapper');
+        attachTransform('headline-scale', 'headline-x', 'headline-y', 'headline-wrapper', true);
+        attachTransform('address-scale', 'address-x', 'address-y', 'address-wrapper', true);
+        attachTransform('specs-scale', 'specs-x', 'specs-y', 'specs-wrapper');
+        attachTransform('desc-scale', 'desc-x', 'desc-y', 'desc-wrapper', true);
+        attachTransform('input-hs-scale', 'input-hs-pos-x', 'input-hs-pos-y', 'headshot-wrapper');
+        attachTransform('input-txt-size', 'input-txt-pos-x', 'input-txt-pos-y', 'contact-text-wrapper', true);
+        attachTransform('input-qr-scale', 'input-qr-pos-x', 'input-qr-pos-y', 'qr-wrapper');
+        attachTransform('input-logo-scale', 'input-logo-pos-x', 'input-logo-pos-y', 'logo-wrapper');
+
+        // Photo Container Height Control
+        document.getElementById('photo-height').addEventListener('input', (e) => {
+            document.getElementById('image-container').style.height = `${e.target.value}px`;
         });
 
-        // Headline & Body Custom Font Engines
+        // Font Upload Engines
         document.getElementById('font-upload').addEventListener('change', function(event) {
             const file = event.target.files[0];
             if (file) {
@@ -469,7 +436,7 @@
                     const newFont = new FontFace('AdeptlyCustom', `url(${e.target.result})`);
                     newFont.load().then(function(loadedFont) {
                         document.fonts.add(loadedFont);
-                        document.getElementById('display-headline').style.fontFamily = "'AdeptlyCustom', 'Great Vibes', cursive";
+                        document.getElementById('headline-wrapper').style.fontFamily = "'AdeptlyCustom', 'Great Vibes', cursive";
                     });
                 };
                 reader.readAsDataURL(file);
@@ -491,141 +458,38 @@
             }
         });
 
-        // SECTION 4 STATE MANAGEMENT & DRAG ENGINES
-        let hsScale = 100, hsX = 0, hsY = 0;
-        let txtSize = 12, txtX = 0, txtY = 0;
-        let qrScale = 100, qrX = 0, qrY = 0;
-        let logoScale = 100, logoX = 0, logoY = 0;
-
-        // Headshot Engine
-        const headshotImg = document.getElementById('display-headshot');
-        const headshotWrapper = document.getElementById('headshot-wrapper');
-
-        function updateHsTransform() {
-            headshotImg.style.transform = `translate(${hsX}px, ${hsY}px) scale(${hsScale / 100})`;
-        }
-        document.getElementById('input-hs-scale').addEventListener('input', (e) => { hsScale = e.target.value; updateHsTransform(); });
-        document.getElementById('input-hs-pos-x').addEventListener('input', (e) => { hsX = e.target.value; updateHsTransform(); });
-        document.getElementById('input-hs-pos-y').addEventListener('input', (e) => { hsY = e.target.value; updateHsTransform(); });
-
-        // Contact Text Engine
-        const txtWrapper = document.getElementById('contact-text-wrapper');
-        function updateTxtTransform() {
-            txtWrapper.style.fontSize = `${txtSize}px`;
-            txtWrapper.style.transform = `translate(${txtX}px, ${txtY}px)`;
-        }
-        document.getElementById('input-txt-size').addEventListener('input', (e) => { txtSize = e.target.value; updateTxtTransform(); });
-        document.getElementById('input-txt-pos-x').addEventListener('input', (e) => { txtX = e.target.value; updateTxtTransform(); });
-        document.getElementById('input-txt-pos-y').addEventListener('input', (e) => { txtY = e.target.value; updateTxtTransform(); });
-
-        // QR Engine
-        const qrWrapper = document.getElementById('qr-wrapper');
-        function updateQrTransform() {
-            qrWrapper.style.transform = `translate(${qrX}px, ${qrY}px) scale(${qrScale / 100})`;
-        }
-        document.getElementById('input-qr-scale').addEventListener('input', (e) => { qrScale = e.target.value; updateQrTransform(); });
-        document.getElementById('input-qr-pos-x').addEventListener('input', (e) => { qrX = e.target.value; updateQrTransform(); });
-        document.getElementById('input-qr-pos-y').addEventListener('input', (e) => { qrY = e.target.value; updateQrTransform(); });
-
-        // Logo Engine
-        const logoWrapper = document.getElementById('logo-wrapper');
-        function updateLogoTransform() {
-            logoWrapper.style.transform = `translate(${logoX}px, ${logoY}px) scale(${logoScale / 100})`;
-        }
-        document.getElementById('input-logo-scale').addEventListener('input', (e) => { logoScale = e.target.value; updateLogoTransform(); });
-        document.getElementById('input-logo-pos-x').addEventListener('input', (e) => { logoX = e.target.value; updateLogoTransform(); });
-        document.getElementById('input-logo-pos-y').addEventListener('input', (e) => { logoY = e.target.value; updateLogoTransform(); });
-
-        function resetSection4Transforms() {
-            hsScale = 100; hsX = 0; hsY = 0; updateHsTransform();
-            txtSize = 12; txtX = 0; txtY = 0; updateTxtTransform();
-            qrScale = 100; qrX = 0; qrY = 0; updateQrTransform();
-            logoScale = 100; logoX = 0; logoY = 0; updateLogoTransform();
-        }
-
-        // Generic Drag Engine for Section 4 Elements
-        function setupDrag(element, getX, getY, setX, setY, updateFunc) {
-            let isDragging = false, startX, startY;
-            element.addEventListener('mousedown', (e) => {
-                isDragging = true;
-                startX = e.clientX - getX();
-                startY = e.clientY - getY();
-                const onMouseMove = (moveEvent) => {
-                    if (!isDragging) return;
-                    setX(moveEvent.clientX - startX);
-                    setY(moveEvent.clientY - startY);
-                    updateFunc();
-                };
-                const onMouseUp = () => {
-                    isDragging = false;
-                    window.removeEventListener('mousemove', onMouseMove);
-                    window.removeEventListener('mouseup', onMouseUp);
-                };
-                window.addEventListener('mousemove', onMouseMove);
-                window.addEventListener('mouseup', onMouseUp);
-            });
-        }
-
-        setupDrag(headshotWrapper, () => hsX, () => hsY, (v) => hsX = v, (v) => hsY = v, updateHsTransform);
-        setupDrag(txtWrapper, () => txtX, () => txtY, (v) => txtX = v, (v) => txtY = v, updateTxtTransform);
-        setupDrag(qrWrapper, () => qrX, () => qrY, (v) => qrX = v, (v) => qrY = v, updateQrTransform);
-        setupDrag(logoWrapper, () => logoX, () => logoY, (v) => logoX = v, (v) => logoY = v, updateLogoTransform);
-
-        // Upload Handlers for Headshot, QR, and Bottom Logo
-        document.getElementById('headshot-upload').addEventListener('change', function(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) { headshotImg.src = e.target.result; };
-                reader.readAsDataURL(file);
+        // Image Uploads (Headshot, QR, Logo)
+        document.getElementById('headshot-upload').addEventListener('change', function(e) {
+            if (e.target.files[0]) {
+                const r = new FileReader(); r.onload = (ev) => { document.getElementById('display-headshot').src = ev.target.result; }; r.readAsDataURL(e.target.files[0]);
+            }
+        });
+        document.getElementById('qr-upload').addEventListener('change', function(e) {
+            if (e.target.files[0]) {
+                const r = new FileReader(); r.onload = (ev) => { document.getElementById('display-qr').src = ev.target.result; }; r.readAsDataURL(e.target.files[0]);
+            }
+        });
+        document.getElementById('logo-upload').addEventListener('change', function(e) {
+            if (e.target.files[0]) {
+                const r = new FileReader(); r.onload = (ev) => { document.getElementById('display-logo').src = ev.target.result; }; r.readAsDataURL(e.target.files[0]);
             }
         });
 
-        document.getElementById('qr-upload').addEventListener('change', function(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) { document.getElementById('display-qr').src = e.target.result; };
-                reader.readAsDataURL(file);
-            }
-        });
-
-        document.getElementById('logo-upload').addEventListener('change', function(event) {
-            const file = event.target.files[0];
-            if (file) {
-                const reader = new FileReader();
-                reader.onload = function(e) { document.getElementById('display-logo').src = e.target.result; };
-                reader.readAsDataURL(file);
-            }
-        });
-
-        // Multi-Image State Management
+        // Multi-Image Gallery Manager
         let imagesData = [];
         let activeIndex = -1;
-
         const imageContainer = document.getElementById('image-container');
         const imageList = document.getElementById('image-list');
-        const placeholderText = document.getElementById('placeholder-text');
 
         document.getElementById('image-upload').addEventListener('change', function(event) {
             const files = Array.from(event.target.files);
-            if (!files.length) return;
-
             files.forEach(file => {
                 const reader = new FileReader();
                 reader.onload = function(e) {
-                    const imgObj = {
-                        id: Date.now() + Math.random(),
-                        src: e.target.result,
-                        scale: 100,
-                        x: 0,
-                        y: 0
-                    };
-                    imagesData.push(imgObj);
+                    imagesData.push({ id: Date.now() + Math.random(), src: e.target.result, scale: 100, x: 0, y: 0 });
                     activeIndex = imagesData.length - 1;
                     renderCanvasImages();
                     renderThumbnails();
-                    syncControlsToActive();
                 };
                 reader.readAsDataURL(file);
             });
@@ -634,31 +498,16 @@
         function renderCanvasImages() {
             imageContainer.innerHTML = '';
             if (imagesData.length === 0) {
-                imageContainer.appendChild(placeholderText);
+                imageContainer.innerHTML = '<span class="text-xs font-semibold text-slate-400">Upload Photos Above</span>';
                 return;
             }
-
             imagesData.forEach((data, index) => {
                 const wrapper = document.createElement('div');
-                wrapper.className = 'relative h-full flex-1 overflow-hidden flex items-center justify-center cursor-move border border-slate-200 rounded';
-                
-                if (index === activeIndex) {
-                    wrapper.classList.add('ring-2', 'ring-blue-600');
-                }
-
-                wrapper.addEventListener('mousedown', (e) => {
-                    activeIndex = index;
-                    renderCanvasImages();
-                    renderThumbnails();
-                    syncControlsToActive();
-                    startDrag(e, index);
-                });
-
+                wrapper.className = `relative h-full flex-1 overflow-hidden flex items-center justify-center cursor-move border rounded ${index === activeIndex ? 'ring-2 ring-blue-600' : ''}`;
                 const imgEl = document.createElement('img');
                 imgEl.src = data.src;
-                imgEl.className = 'max-w-full max-h-full object-contain select-none pointer-events-none transition-transform duration-75';
+                imgEl.className = 'max-w-full max-h-full object-contain pointer-events-none';
                 imgEl.style.transform = `translate(${data.x}px, ${data.y}px) scale(${data.scale / 100})`;
-
                 wrapper.appendChild(imgEl);
                 imageContainer.appendChild(wrapper);
             });
@@ -669,100 +518,10 @@
             imagesData.forEach((data, index) => {
                 const thumb = document.createElement('img');
                 thumb.src = data.src;
-                thumb.className = `w-12 h-12 object-cover rounded border-2 cursor-pointer ${index === activeIndex ? 'border-blue-900 scale-105' : 'border-slate-300 opacity-60'}`;
-                thumb.onclick = () => {
-                    activeIndex = index;
-                    renderCanvasImages();
-                    renderThumbnails();
-                    syncControlsToActive();
-                };
+                thumb.className = `w-10 h-10 object-cover rounded border-2 cursor-pointer ${index === activeIndex ? 'border-blue-900 scale-105' : 'border-slate-300 opacity-60'}`;
+                thumb.onclick = () => { activeIndex = index; renderCanvasImages(); renderThumbnails(); };
                 imageList.appendChild(thumb);
             });
-        }
-
-        function syncControlsToActive() {
-            if (activeIndex < 0 || activeIndex >= imagesData.length) {
-                document.getElementById('active-photo-label').innerText = 'Select Photo Above';
-                return;
-            }
-            const activeData = imagesData[activeIndex];
-            document.getElementById('active-photo-label').innerText = `Photo #${activeIndex + 1}`;
-            document.getElementById('input-scale').value = activeData.scale;
-            document.getElementById('scale-val').innerText = activeData.scale + '%';
-            document.getElementById('input-pos-x').value = activeData.x;
-            document.getElementById('pos-x-val').innerText = activeData.x + 'px';
-            document.getElementById('input-pos-y').value = activeData.y;
-            document.getElementById('pos-y-val').innerText = activeData.y + 'px';
-        }
-
-        document.getElementById('input-scale').addEventListener('input', (e) => {
-            if (activeIndex >= 0 && imagesData[activeIndex]) {
-                imagesData[activeIndex].scale = parseInt(e.target.value);
-                renderCanvasImages();
-                syncControlsToActive();
-            }
-        });
-
-        document.getElementById('input-pos-x').addEventListener('input', (e) => {
-            if (activeIndex >= 0 && imagesData[activeIndex]) {
-                imagesData[activeIndex].x = parseInt(e.target.value);
-                renderCanvasImages();
-                syncControlsToActive();
-            }
-        });
-
-        document.getElementById('input-pos-y').addEventListener('input', (e) => {
-            if (activeIndex >= 0 && imagesData[activeIndex]) {
-                imagesData[activeIndex].y = parseInt(e.target.value);
-                renderCanvasImages();
-                syncControlsToActive();
-            }
-        });
-
-        function resetActiveImageTransform() {
-            if (activeIndex >= 0 && imagesData[activeIndex]) {
-                imagesData[activeIndex].scale = 100;
-                imagesData[activeIndex].x = 0;
-                imagesData[activeIndex].y = 0;
-                renderCanvasImages();
-                syncControlsToActive();
-            }
-        }
-
-        function removeActiveImage() {
-            if (activeIndex >= 0 && imagesData[activeIndex]) {
-                imagesData.splice(activeIndex, 1);
-                activeIndex = imagesData.length - 1;
-                renderCanvasImages();
-                renderThumbnails();
-                syncControlsToActive();
-            }
-        }
-
-        let isDragging = false;
-        let startX, startY;
-
-        function startDrag(e, index) {
-            isDragging = true;
-            startX = e.clientX - imagesData[index].x;
-            startY = e.clientY - imagesData[index].y;
-
-            const onMouseMove = (moveEvent) => {
-                if (!isDragging) return;
-                imagesData[index].x = moveEvent.clientX - startX;
-                imagesData[index].y = moveEvent.clientY - startY;
-                renderCanvasImages();
-                syncControlsToActive();
-            };
-
-            const onMouseUp = () => {
-                isDragging = false;
-                window.removeEventListener('mousemove', onMouseMove);
-                window.removeEventListener('mouseup', onMouseUp);
-            };
-
-            window.addEventListener('mousemove', onMouseMove);
-            window.addEventListener('mouseup', onMouseUp);
         }
 
         // Format & Theme Switching
@@ -778,7 +537,7 @@
             template.classList.add(`theme-${theme}`);
         }
 
-        // Instant Download
+        // High-Res PNG Download
         function downloadAd() {
             const element = document.getElementById('ad-template');
             html2canvas(element, { scale: 3 }).then(canvas => {
