@@ -3,96 +3,157 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Free Realtor Static Ad Generator</title>
-    <!-- Tailwind CSS for fast, clean styling -->
+    <title>Pro Realtor Static Ad Generator</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- html2canvas library to download the HTML block as a pure image -->
+    <!-- html2canvas -->
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
-</head>
-<body class="bg-slate-100 p-6 font-sans">
-
-    <div class="max-w-4xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+    <style>
+        /* Format Dimensions */
+        .format-feed { width: 450px; min-height: 450px; }
+        .format-story { width: 360px; min-height: 640px; }
+        .format-flyer { width: 450px; min-height: 580px; }
         
-        <!-- LEFT COLUMN: Input Controls -->
-        <div class="bg-white p-6 rounded-xl shadow-md space-y-4">
-            <h2 class="text-xl font-bold text-slate-800">Ad Details</h2>
+        /* Dynamic Theme Styles */
+        .theme-dark { background-color: #0f172a !important; color: #f8fafc !important; }
+        .theme-dark .card-bg { background-color: #1e293b !important; color: #f8fafc !important; }
+        .theme-dark .text-muted { color: #94a3b8 !important; }
+        
+        .theme-light { background-color: #1e3a8a !important; color: #ffffff !important; }
+        .theme-light .card-bg { background-color: #ffffff !important; color: #1e293b !important; }
+        .theme-light .text-muted { color: #475569 !important; }
+    </style>
+</head>
+<body class="bg-slate-100 p-4 md:p-8 font-sans">
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- LEFT COLUMN: Controls & Input Form (5 cols) -->
+        <div class="lg:col-span-5 bg-white p-6 rounded-xl shadow-md space-y-4 max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold text-slate-800 border-b pb-2">Ad Control Panel</h2>
             
-            <div>
-                <label class="block text-sm font-semibold text-slate-600">Headline</label>
-                <input type="text" id="input-headline" value="YOUR DREAM BUILD LOT IN SCENIC LARUE COUNTY!" class="w-full mt-1 p-2 border rounded-lg text-sm">
-            </div>
-
-            <div>
-                <label class="block text-sm font-semibold text-slate-600">Property Address</label>
-                <input type="text" id="input-address" value="Lot 12 Sweet Grass Circle, Hodgenville, KY" class="w-full mt-1 p-2 border rounded-lg text-sm">
-            </div>
-
-            <div class="grid grid-cols-2 gap-2">
-                <div>
-                    <label class="block text-sm font-semibold text-slate-600">List Price</label>
-                    <input type="text" id="input-price" value="$49,000" class="w-full mt-1 p-2 border rounded-lg text-sm">
-                </div>
-                <div>
-                    <label class="block text-sm font-semibold text-slate-600">Acreage</label>
-                    <input type="text" id="input-acres" value="0.68 AC" class="w-full mt-1 p-2 border rounded-lg text-sm">
+            <!-- Preset & Format Controls -->
+            <div class="space-y-2">
+                <label class="block text-xs font-bold uppercase text-slate-500">1. Select Aspect Ratio</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="setFormat('feed')" class="py-2 text-xs font-bold border rounded-lg hover:bg-slate-50 focus:bg-blue-900 focus:text-white">Feed (1:1)</button>
+                    <button onclick="setFormat('story')" class="py-2 text-xs font-bold border rounded-lg hover:bg-slate-50 focus:bg-blue-900 focus:text-white">Story (9:16)</button>
+                    <button onclick="setFormat('flyer')" class="py-2 text-xs font-bold border rounded-lg hover:bg-slate-50 focus:bg-blue-900 focus:text-white">Flyer (8.5x11)</button>
                 </div>
             </div>
 
-            <div>
-                <label class="block text-sm font-semibold text-slate-600">Upload Photo / Plat Map</label>
-                <input type="file" id="image-upload" accept="image/*" class="w-full mt-1 text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
+            <div class="space-y-2">
+                <label class="block text-xs font-bold uppercase text-slate-500">2. Theme Style</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="setTheme('light')" class="py-2 text-xs font-bold border rounded-lg bg-blue-900 text-white">Classic Navy</button>
+                    <button onclick="setTheme('dark')" class="py-2 text-xs font-bold border rounded-lg bg-slate-900 text-white">Modern Dark</button>
+                </div>
             </div>
 
-            <div>
-                <label class="block text-sm font-semibold text-slate-600">Agent Info & Phone</label>
-                <input type="text" id="input-agent" value="Patrick Washington | (216) 336-5533" class="w-full mt-1 p-2 border rounded-lg text-sm">
+            <!-- Property Details -->
+            <hr>
+            <div class="space-y-3">
+                <label class="block text-xs font-bold uppercase text-slate-500">3. Property Information</label>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600">Status Badge (Optional)</label>
+                    <input type="text" id="input-badge" value="NEW LISTING" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600">Headline</label>
+                    <input type="text" id="input-headline" value="YOUR DREAM BUILD LOT IN SCENIC LARUE COUNTY!" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600">Property Address</label>
+                    <input type="text" id="input-address" value="Lot 12 Sweet Grass Circle, Hodgenville, KY" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600">List Price</label>
+                        <input type="text" id="input-price" value="$49,000" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600">Acreage</label>
+                        <input type="text" id="input-acres" value="0.68 AC" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600">MLS #</label>
+                        <input type="text" id="input-mls" value="MLS #1234567" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-slate-600">School District</label>
+                        <input type="text" id="input-school" value="LaRue County Schools" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600">Upload Photo / Plat Map</label>
+                    <input type="file" id="image-upload" accept="image/*" class="w-full mt-1 text-xs text-slate-500 file:mr-2 file:py-1 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-600">Agent Info & Contact</label>
+                    <input type="text" id="input-agent" value="Patrick Washington | (216) 336-5533" class="w-full mt-1 p-2 border rounded-lg text-xs">
+                </div>
             </div>
 
-            <button onclick="downloadAd()" class="w-full bg-blue-900 text-white py-3 rounded-lg font-bold hover:bg-blue-800 transition">
-                Download Ad Image (Free)
+            <button onclick="downloadAd()" class="w-full bg-emerald-600 text-white py-3 rounded-lg font-bold hover:bg-emerald-700 transition text-sm shadow-md">
+                Download High-Res Graphic (100% Free)
             </button>
         </div>
 
-        <!-- RIGHT COLUMN: The Visual Template Preview (What gets exported) -->
-        <div class="flex justify-center items-start">
-            <div id="ad-template" class="w-[450px] bg-blue-900 p-3 rounded-lg shadow-xl flex flex-col justify-between text-center">
+        <!-- RIGHT COLUMN: Interactive Live Canvas Preview (7 cols) -->
+        <div class="lg:col-span-7 flex flex-col items-center justify-start min-h-[600px] bg-slate-200 p-6 rounded-xl border border-dashed border-slate-400">
+            <span class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-4">Live Canvas Preview</span>
+            
+            <div id="ad-template" class="format-feed theme-light p-4 rounded-lg shadow-2xl flex flex-col justify-between text-center transition-all">
                 
-                <!-- Header -->
-                <div class="py-2 text-white font-black text-xl tracking-wide" id="display-headline">
+                <!-- Status Badge -->
+                <div class="flex justify-center">
+                    <span id="display-badge" class="bg-amber-400 text-slate-900 font-extrabold text-[10px] uppercase px-3 py-0.5 rounded-full shadow">NEW LISTING</span>
+                </div>
+
+                <!-- Headline -->
+                <div class="py-1 font-black text-lg tracking-wide leading-tight" id="display-headline">
                     YOUR DREAM BUILD LOT IN SCENIC LARUE COUNTY!
                 </div>
 
                 <!-- Sub-banner / Address Badge -->
-                <div class="bg-white/90 mx-2 py-1 px-3 rounded-md text-slate-900 font-bold text-sm shadow-inner" id="display-address">
+                <div class="card-bg mx-2 py-1.5 px-3 rounded-md font-bold text-xs shadow-md" id="display-address">
                     Lot 12 Sweet Grass Circle, Hodgenville, KY
                 </div>
 
-                <!-- Price & Acreage Badges -->
-                <div class="flex justify-around my-2 text-xs font-bold text-white">
-                    <span class="bg-blue-950 px-3 py-1 rounded shadow" id="display-price">💲 List Price: $49,000</span>
-                    <span class="bg-blue-950 px-3 py-1 rounded shadow" id="display-acres">📐 Apx Acreage: 0.68 AC</span>
+                <!-- Price & Spec Badges -->
+                <div class="flex justify-around my-2 text-[11px] font-bold">
+                    <span class="bg-black/20 px-2.5 py-1 rounded shadow" id="display-price">💲 Price: $49,000</span>
+                    <span class="bg-black/20 px-2.5 py-1 rounded shadow" id="display-acres">📐 Size: 0.68 AC</span>
                 </div>
 
-                <!-- Image Container (Unmodified Original Image Sits Here) -->
-                <div class="bg-white p-2 mx-2 rounded shadow-md overflow-hidden h-[260px] flex items-center justify-center relative">
+                <!-- Image Container (Preserves 100% untouched pixels) -->
+                <div class="bg-white p-2 mx-1 rounded shadow-inner h-[220px] flex items-center justify-center relative overflow-hidden">
                     <img id="display-image" src="https://via.placeholder.com/400x250?text=Upload+Plat+Map+Image" class="max-h-full max-w-full object-contain">
                 </div>
 
-                <!-- Description / Bullets -->
-                <div class="bg-white mx-2 my-2 p-2 rounded text-left text-slate-700 text-[11px] leading-tight space-y-1">
-                    <p><b>Remarks:</b> Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields. Peaceful rural setting with convenient access to amenities and schools.</p>
-                    <div class="grid grid-cols-2 gap-1 pt-1 font-semibold text-[10px] text-slate-800 border-t">
+                <!-- Feature Bullets & Extra Info -->
+                <div class="card-bg mx-1 my-2 p-2.5 rounded text-left text-[11px] leading-tight space-y-1 shadow">
+                    <div class="grid grid-cols-2 gap-1 font-semibold text-[10px]">
                         <div>✔ Build-Ready Site</div>
-                        <div>✔ Scenic Larue County</div>
-                        <div>✔ Larue County Schools</div>
-                        <div>✔ Magnolia Fields Sub</div>
+                        <div>✔ <span id="display-school">LaRue County Schools</span></div>
+                        <div>✔ Scenic Location</div>
+                        <div>✔ <span id="display-mls">MLS #1234567</span></div>
                     </div>
                 </div>
 
-                <!-- Footer / Contact Info -->
-                <div class="text-white text-xs font-semibold pb-1">
-                    <p class="text-[10px] text-blue-200">Listed & Brokered by: Pennington Properties</p>
-                    <p class="text-sm font-bold pt-1" id="display-agent">Call Patrick Washington at (216) 336-5533</p>
+                <!-- Footer / Contact -->
+                <div class="text-xs font-semibold pb-1">
+                    <p class="text-[9px] opacity-80">Listed & Brokered by: Pennington Properties</p>
+                    <p class="text-sm font-bold pt-0.5" id="display-agent">Call Patrick Washington at (216) 336-5533</p>
                 </div>
 
             </div>
@@ -100,26 +161,39 @@
 
     </div>
 
-    <!-- JavaScript Logic to Link Inputs and Handle Instant Download -->
+    <!-- JavaScript Engine -->
     <script>
-        // Live text sync
-        document.getElementById('input-headline').addEventListener('input', (e) => {
-            document.getElementById('display-headline').innerText = e.target.value;
-        });
-        document.getElementById('input-address').addEventListener('input', (e) => {
-            document.getElementById('display-address').innerText = e.target.value;
-        });
-        document.getElementById('input-price').addEventListener('input', (e) => {
-            document.getElementById('display-price').innerText = "💲 List Price: " + e.target.value;
-        });
-        document.getElementById('input-acres').addEventListener('input', (e) => {
-            document.getElementById('display-acres').innerText = "📐 Apx Acreage: " + e.target.value;
-        });
-        document.getElementById('input-agent').addEventListener('input', (e) => {
-            document.getElementById('display-agent').innerText = "Call " + e.target.value;
-        });
+        // Sync Input Fields to Live Canvas
+        const syncField = (inputId, displayId, prefix = '') => {
+            document.getElementById(inputId).addEventListener('input', (e) => {
+                document.getElementById(displayId).innerText = prefix + e.target.value;
+            });
+        };
 
-        // Handle Image Upload without distortion (100% exact pixels kept)
+        syncField('input-badge', 'display-badge');
+        syncField('input-headline', 'display-headline');
+        syncField('input-address', 'display-address');
+        syncField('input-price', 'display-price', '💲 Price: ');
+        syncField('input-acres', 'display-acres', '📐 Size: ');
+        syncField('input-mls', 'display-mls');
+        syncField('input-school', 'display-school');
+        syncField('input-agent', 'display-agent', 'Call ');
+
+        // Format Switching (Aspect Ratios)
+        function setFormat(format) {
+            const template = document.getElementById('ad-template');
+            template.classList.remove('format-feed', 'format-story', 'format-flyer');
+            template.classList.add(`format-${format}`);
+        }
+
+        // Theme Switching
+        function setTheme(theme) {
+            const template = document.getElementById('ad-template');
+            template.classList.remove('theme-light', 'theme-dark');
+            template.classList.add(`theme-${theme}`);
+        }
+
+        // Image Upload (Preserves original quality)
         document.getElementById('image-upload').addEventListener('change', function(event) {
             const file = event.target.files[0];
             if (file) {
@@ -131,12 +205,12 @@
             }
         });
 
-        // Download Function using html2canvas
+        // Instant Download
         function downloadAd() {
             const element = document.getElementById('ad-template');
-            html2canvas(element, { scale: 2 }).then(canvas => {
+            html2canvas(element, { scale: 3 }).then(canvas => {
                 const link = document.createElement('a');
-                link.download = 'real-estate-static-ad.png';
+                link.download = 'real-estate-ad.png';
                 link.href = canvas.toDataURL('image/png');
                 link.click();
             });
