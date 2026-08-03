@@ -1,6 +1,4 @@
-
-
-<<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -132,11 +130,11 @@
                 </div>
             </div>
 
-            <!-- Address Banner Adjuster -->
+            <!-- Address Banner Adjuster (Blank by Default) -->
             <div class="bg-slate-50 p-2.5 rounded-lg border border-slate-200 space-y-2">
                 <div class="flex justify-between items-center">
                     <span class="text-xs font-bold text-slate-700">Address Banner</span>
-                    <input type="text" id="input-address" value="Lot 12, Hodgenville, KY 42748" class="p-1 border rounded text-xs w-2/3">
+                    <input type="text" id="input-address" value="" placeholder="Type property address here..." class="p-1 border rounded text-xs w-2/3">
                 </div>
                 <div class="grid grid-cols-3 gap-2 text-[10px]">
                     <div><span>Font Size:</span><input type="range" id="address-scale" min="8" max="24" value="12" class="w-full accent-blue-900"></div>
@@ -249,13 +247,13 @@
                 </div>
 
                 <!-- Headline Wrapper -->
-                <div id="headline-wrapper" class="py-1 text-2xl tracking-wide leading-tight script-headline draggable-element" id="display-headline">
+                <div id="headline-wrapper" class="py-1 text-2xl tracking-wide leading-tight script-headline draggable-element">
                     Your Dream Build Lot in Scenic LaRue County!
                 </div>
 
-                <!-- Address Banner Wrapper -->
-                <div id="address-wrapper" class="card-bg mx-2 py-1.5 px-3 rounded-md font-bold text-xs shadow-md tracking-wide draggable-element" id="display-address">
-                    Lot 12, Hodgenville, KY 42748
+                <!-- Address Banner Wrapper (Blank by default) -->
+                <div id="address-wrapper" class="card-bg mx-2 py-1.5 px-3 rounded-md font-bold text-xs shadow-md tracking-wide draggable-element">
+                    <span id="display-address"></span>
                 </div>
 
                 <!-- Specs Wrapper -->
@@ -271,7 +269,7 @@
 
                 <!-- Description & Features Wrapper -->
                 <div id="desc-wrapper" class="card-bg mx-1 my-2 p-2.5 rounded text-left text-[10px] leading-relaxed space-y-1.5 shadow draggable-element">
-                    <p id="display-description" class="text-slate-800">Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields! Pristine, build-ready lots in a peaceful rural setting with convenient access to nearby amenities, schools, and commuter routes.</p>
+                    <p id="display-description" class="text-slate-800">Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields!</p>
                     <div class="grid grid-cols-2 gap-1 font-semibold text-[10px] border-t border-slate-200/50 pt-1.5">
                         <div>✔ Build-Ready Site</div>
                         <div>✔ <span id="display-school">LaRue County Schools</span></div>
@@ -371,7 +369,7 @@
 
         // Generic Element Transform Engine
         function attachTransform(sliderScaleId, sliderXId, sliderYId, targetElementId, isFontSize = false) {
-            let scale = isFontSize ? 24 : 100, x = 0, y = 0;
+            let scale = isFontSize ? 12 : 100, x = 0, y = 0;
             const target = document.getElementById(targetElementId);
 
             const apply = () => {
@@ -550,3 +548,4 @@
     </script>
 </body>
 </html>
+
