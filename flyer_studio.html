@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pennington Properties - Studio Ad Builder</title>
+<style>
+  :root {
+    --uk-blue: #0033A0;
+    --navy-dark: #16327c;
+    --gold: #f4be18;
+    --white: #ffffff;
+    --danger: #d9534f;
+    --brand-red: #e61c24;
+  }
+
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+
+  body {
+    background-color: #e9ecef;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    gap: 20px;
+  }
+
+  /* Left Sidebar: Controls */
+  .control-panel {
+    width: 420px;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    height: calc(100vh - 40px);
+    overflow-y: auto;
+  }
+
+  .control-panel h2 {
+    margin-top: 0;
+    color: var(--uk-blue);
+    font-size: 20px;
+    border-bottom: 2px solid var(--uk-blue);
+    padding-bottom: 6px;
+  }
+
+  .section-title {
+    font-size: 14px;
+    font-weight: bold;
+    color: #444;
+    margin-top: 15px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+
+  textarea {
+    width: 100%;
+    height: 140px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 12px;
+    resize: vertical;
+  }
+
+  button {
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    border: none;
+    transition: background 0.2s;
+  }
+
+  .btn-primary {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--uk-blue);
+    color: white;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .btn-primary:hover { background-color: #002266; }
+
+  /* Styling Toolbar Controls */
+  .style-toolbar {
+    background: #f8f9fa;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 6px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .style-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .style-group label {
+    font-size: 11px;
+    font-weight: 600;
+    color: #666;
+  }
+
+  .style-group input, .style-group select {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  /* Flyer Canvas Area */
+  .canvas-wrapper {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow-y: auto;
+  }
+
+  .flyer-canvas {
+    width: 500px;
+    min-height: 1000px;
+    background-color: var(--navy-dark);
+    padding: 20px;
+    border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* Draggable & Editable Block Box */
+  .draggable-block {
+    position: relative;
+    border: 1px dashed transparent;
+    padding: 4px;
+    cursor: move;
+  }
+
+  .draggable-block:hover {
+    border-color: var(--gold);
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .draggable-block.selected {
+    border: 1px solid var(--gold) !important;
+    box-shadow: 0 0 5px rgba(244, 190, 24, 0.5);
+  }
+
+  .btn-delete {
+    display: none;
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    background: var(--danger);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 100;
+  }
+
+  .draggable-block:hover .btn-delete { display: block; }
+
+  /* Content Elements Styling */
+  .header-badge {
+    background-color: var(--gold);
+    color: #000;
+    text-align: center;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 6px 14px;
+    border-radius: 20px;
+    display: inline-block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .main-title {
+    color: white;
+    text-align: center;
+    font-family: 'Georgia', serif;
+    font-style: italic;
+    font-size: 24px;
+    line-height: 1.2;
+  }
+
+  .address-bar {
+    background-color: white;
+    color: #000;
+    text-align: center;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 8px;
+    border-radius: 4px;
+    width: 100%;
+  }
+
+  .stats-bar {
+    display: flex;
+    justify-content: space-around;
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+  }
+
+  /* Interactive Image Box */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    background: white;
+    padding: 8px;
+    border-radius: 6px;
+  }
+
+  .photo-box {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    background: #e9ecef;
+    border: 2px dashed #aaa;
+    border-radius: 4px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .photo-box img {
+    max-width: 100%;
+    max-height: 100%;
+    transition: transform 0.1s ease;
+  }
+
+  .photo-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    background: #fff;
+    padding: 6px;
+    border-radius: 4px;
+    margin-top: 4px;
+    font-size: 10px;
+  }
+
+  .photo-controls label { display: flex; justify-content: space-between; }
+
+  /* Details Card */
+  .details-card {
+    background: white;
+    border-radius: 6px;
+    padding: 15px;
+    color: #222;
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    margin-top: 10px;
+    font-weight: 600;
+  }
+
+  .feature-item::before {
+    content: "✓ ";
+    color: var(--uk-blue);
+  }
+
+  /* Agent & Pennington Footer */
+  .agent-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: white;
+    padding-top: 5px;
+  }
+
+  .headshot-box {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    border: 2px solid white;
+    overflow: hidden;
+    position: relative;
+    background: #ccc;
+  }
+
+  .headshot-box img { width: 100%; height: 100%; object-fit: cover; }
+
+  /* Official PENNBLACK Logo Container */
+  .pennblack-footer-container {
+    position: relative;
+    margin-top: 15px;
+    background: #000;
+    border-radius: 4px;
+    padding: 10px 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+  }
+
+  .pennblack-icon {
+    width: 44px;
+    height: 44px;
+    background-color: var(--brand-red);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    flex-shrink: 0;
+  }
+
+  /* Recreated 'P' mark in CSS */
+  .pennblack-icon-p {
+    font-family: 'Arial Black', sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    color: #000;
+    line-height: 1;
+    margin-top: -2px;
+    margin-left: 2px;
+  }
+
+  .pennblack-text {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    line-height: 1;
+  }
+
+  .pennblack-text-top {
+    color: var(--brand-red);
+    font-family: 'Arial Black', Gadget, sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+  }
+
+  .pennblack-text-bottom {
+    color: var(--brand-red);
+    font-family: 'Arial', sans-serif;
+    font-size: 18px;
+    font-weight: 300;
+    letter-spacing: 4px;
+    margin-top: 2px;
+  }
+
+  .pennblack-img {
+    max-height: 50px;
+    max-width: 100%;
+    object-fit: contain;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Controls Panel -->
+  <div class="control-panel">
+    <h2>MLS Auto-Populate</h2>
+    <p style="font-size: 11px; color: #555;">Paste raw text from your MLS sheet below. The app will extract Price, Address, Remarks, Agent, Area, and Features automatically.</p>
+    
+    <textarea id="mlsInput" placeholder="Paste full MLS listing text here..."></textarea>
+    <button class="btn-primary" onclick="parseMLS()">Auto-Fill Flyer</button>
+
+    <div class="section-title">Active Element Styling</div>
+    <div class="style-toolbar">
+      <div class="style-group">
+        <label>Font Family</label>
+        <select id="fontFamilySelect" onchange="updateSelectedStyle('fontFamily', this.value)">
+          <option value="'Segoe UI', sans-serif">Segoe UI</option>
+          <option value="Georgia, serif">Georgia</option>
+          <option value="'Courier New', monospace">Courier New</option>
+          <option value="Impact, fantasy">Impact</option>
+          <option value="Arial, sans-serif">Arial</option>
+        </select>
+      </div>
+
+      <div class="style-group">
+        <label>Font Size (px)</label>
+        <input type="number" id="fontSizeInput" min="8" max="72" value="14" onchange="updateSelectedStyle('fontSize', this.value + 'px')">
+      </div>
+
+      <div class="style-group">
+        <label>Text Color</label>
+        <input type="color" id="textColorInput" value="#ffffff" onchange="updateSelectedStyle('color', this.value)">
+      </div>
+
+      <div class="style-group">
+        <label>Background Color</label>
+        <input type="color" id="bgColorInput" value="#ffffff" onchange="updateSelectedStyle('backgroundColor', this.value)">
+      </div>
+    </div>
+
+    <div class="section-title">Add Elements</div>
+    <button class="btn-primary" style="background:#5cb85c;" onclick="addNewTextBlock()">+ Add Custom Editable Text Block</button>
+  </div>
+
+  <!-- Flyer Canvas Area -->
+  <div class="canvas-wrapper">
+    <div class="flyer-canvas" id="flyerCanvas">
+      
+      <!-- Top Header Badge -->
+      <div class="draggable-block" onclick="selectElement(this)">
+        <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+        <div class="header-badge" contenteditable="true">DONT MISS THIS OPPORTUNITY!!!</div>
+      </div>
+
+      <!-- Main Headline -->
+      <div class="draggable-block" onclick="selectElement(this)">
+        <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+        <div class="main-title" contenteditable="true" id="headlineDisplay">Your Dream Build Lot in Scenic LaRue County!</div>
+      </div>
+
+      <!-- Address Bar -->
+      <div class="draggable-block" onclick="selectElement(this)">
+        <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+        <div class="address-bar" contenteditable="true" id="addressDisplay">LOT 21, LOW COUNTRY COURT, HODGENVILLE, KY 42748</div>
+      </div>
+
+      <!-- Price / Size / Area Bar -->
+      <div class="draggable-block" onclick="selectElement(this)">
+        <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+        <div class="stats-bar">
+          <div>Orig Price: <span contenteditable="true" id="origPriceDisplay">$49,000</span></div>
+          <div>List Price: <span contenteditable="true" id="listPriceDisplay">$49,000</span></div>
+          <div>Area: <span contenteditable="true" id="areaDisplay">LaRue</span></div>
+        </div>
+      </div>
+
+      <!-- Photo Grid Section with Transformations -->
+      <div class="draggable-block">
+        <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+        <div class="photo-grid">
+          <div>
+            <div class="photo-box">
+              <img id="imgPreview1" src="" style="display:none;">
+              <input type="file" accept="image/*" style="position:absolute; opacity:0; width:100%; height:100%; cursor:pointer;" onchange="loadPhoto(event, 'imgPreview1')">
+              <span style="font-size: 10px; color: #777;">Click to Upload Photo 1</span>
+            </div>
+            <div class="photo-controls">
+              <label>Scale: <input type="range" min="0.5" max="3" step="0.1" value="1" oninput="transformPhoto('imgPreview1', this.value, null)"></label>
+              <label>Rotate: <input type="range" min="0" max="360" step="5" value="0" oninput="transformPhoto('imgPreview1', null, this.value)"></label>
+            </div>
+          </div>
+
+          <div>
+            <div class="photo-box">
+              <img id="imgPreview2" src="" style="display:none;">
+              <input type="file" accept="image/*" style="position:absolute; opacity:0; width:100%; height:100%; cursor:pointer;" onchange="loadPhoto(event, 'imgPreview2')">
+              <span style="font-size: 10px; color: #777;">Click to Upload Photo 2</span>
+            </div>
+            <div class="photo-controls">
+              <label>Scale: <input type="range" min="0.5" max="3" step="0.1" value="1" oninput="transformPhoto('imgPreview2', this.value, null)"></label>
+              <label>Rotate: <input type="range" min="0" max="360" step="5" value="0" oninput="transformPhoto('imgPreview2', null, this.value)"></label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Remarks & Features Card -->
+      <div class="draggable-block" onclick="selectElement(this)">
+        <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+        <div class="details-card">
+          <div contenteditable="true" id="remarksDisplay" style="margin-bottom: 10px;">
+            Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields! Pristine, build-ready lots situated in a peaceful rural setting with convenient access to nearby amenities.
+          </div>
+          <div class="features-grid" id="featuresDisplay">
+            <div class="feature-item" contenteditable="true" id="featTopo">Topography: Level</div>
+            <div class="feature-item" contenteditable="true" id="featWater">Water: County</div>
+            <div class="feature-item" contenteditable="true" id="featSewer">Sewer: Septic System</div>
+            <div class="feature-item" contenteditable="true" id="featElec">Electricity: Available</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Agent Info -->
+      <div class="draggable-block" onclick="selectElement(this)">
+        <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+        <div class="agent-footer">
+          <div class="headshot-box">
+            <img id="headshotImg" src="" style="display:none;">
+            <input type="file" accept="image/*" style="position:absolute; opacity:0; width:100%; height:100%; cursor:pointer;" onchange="loadPhoto(event, 'headshotImg')">
+          </div>
+          <div style="font-size: 11px;">
+            <div>Listed & Brokered by: <span contenteditable="true">Pennington Properties</span></div>
+            <div style="font-weight:bold; font-size:13px;">Call <span contenteditable="true" id="agentDisplay">Patrick Washington</span> | <span contenteditable="true">(502) 230-8636</span></div>
+            <div contenteditable="true">CWHOMEKY@GMAIL.COM</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Updated Pennington Properties Logo Footer (Matches PENNBLACK.png) -->
+      <div class="pennblack-footer-container" id="logoFooterBox">
+        <input type="file" accept="image/*" style="position:absolute; opacity:0; width:100%; height:100%; cursor:pointer; z-index:10;" onchange="loadLogoImage(event)">
+        
+        <!-- Recreated Vector Logo -->
+        <div id="vectorLogoContent" style="display: flex; align-items: center; gap: 12px;">
+          <div class="pennblack-icon">
+            <div class="pennblack-icon-p">P</div>
+          </div>
+          <div class="pennblack-text">
+            <div class="pennblack-text-top">PENNINGTON</div>
+            <div class="pennblack-text-bottom">PROPERTIES</div>
+          </div>
+        </div>
+
+        <!-- Placeholder for direct PENNBLACK.png upload -->
+        <img id="uploadedLogoImg" class="pennblack-img" src="" style="display:none;">
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  let selectedBlock = null;
+
+  // Track & highlight selected block for styling toolbar
+  function selectElement(block) {
+    if (selectedBlock) selectedBlock.classList.remove('selected');
+    selectedBlock = block;
+    selectedBlock.classList.add('selected');
+  }
+
+  // Update styling on selected block
+  function updateSelectedStyle(prop, val) {
+    if (!selectedBlock) return;
+    const target = selectedBlock.querySelector('[contenteditable="true"]') || selectedBlock;
+    target.style[prop] = val;
+  }
+
+  // Add new block dynamically
+  function addNewTextBlock() {
+    const flyer = document.getElementById('flyerCanvas');
+    const newDiv = document.createElement('div');
+    newDiv.className = 'draggable-block';
+    newDiv.onclick = function() { selectElement(this); };
+    newDiv.innerHTML = `
+      <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+      <div contenteditable="true" style="color: white; font-size: 14px; text-align: center;">New Custom Editable Text</div>
+    `;
+    flyer.appendChild(newDiv);
+  }
+
+  // Delete individual block
+  function deleteBlock(btn) {
+    btn.parentElement.remove();
+  }
+
+  // Photo Transformations
+  const photoTransforms = {};
+
+  function loadPhoto(evt, imgId) {
+    const img = document.getElementById(imgId);
+    img.src = URL.createObjectURL(evt.target.files[0]);
+    img.style.display = 'block';
+    photoTransforms[imgId] = { scale: 1, rotate: 0 };
+  }
+
+  function loadLogoImage(evt) {
+    if (evt.target.files && evt.target.files[0]) {
+      const uploadedImg = document.getElementById('uploadedLogoImg');
+      const vectorContent = document.getElementById('vectorLogoContent');
+      
+      uploadedImg.src = URL.createObjectURL(evt.target.files[0]);
+      uploadedImg.style.display = 'block';
+      vectorContent.style.display = 'none';
+    }
+  }
+
+  function transformPhoto(imgId, scale, rotate) {
+    if (!photoTransforms[imgId]) photoTransforms[imgId] = { scale: 1, rotate: 0 };
+    if (scale !== null) photoTransforms[imgId].scale = scale;
+    if (rotate !== null) photoTransforms[imgId].rotate = rotate;
+
+    const img = document.getElementById(imgId);
+    if (img) {
+      img.style.transform = `scale(${photoTransforms[imgId].scale}) rotate(${photoTransforms[imgId].rotate}deg)`;
+    }
+  }
+
+  // Detailed MLS Text Parser for Screenshot Standard Layout
+  function parseMLS() {
+    const text = document.getElementById('mlsInput').value;
+    if (!text.trim()) { alert('Paste MLS text into the input box first.'); return; }
+
+    // List Agent
+    const agentMatch = text.match(/List Agent\s+([^\n\r]+)/i);
+    if (agentMatch) document.getElementById('agentDisplay').innerText = agentMatch[1].trim();
+
+    // Prices
+    const origPriceMatch = text.match(/Original Price\s+\$?([\d,]+)/i);
+    if (origPriceMatch) document.getElementById('origPriceDisplay').innerText = '$' + origPriceMatch[1];
+
+    const listPriceMatch = text.match(/List Price\s+\$?([\d,]+)/i);
+    if (listPriceMatch) document.getElementById('listPriceDisplay').innerText = '$' + listPriceMatch[1];
+
+    // Address extraction
+    const addrMatch = text.match(/Address\s+([^\n\r]+)/i);
+    const cityMatch = text.match(/City\s+([^\n\r]+)/i);
+    const stateMatch = text.match(/State\s+([^\n\r]+)/i);
+    const zipMatch = text.match(/Zip\s+([^\n\r]+)/i);
+    const areaMatch = text.match(/Area\s+([^\n\r]+)/i);
+
+    let addressString = '';
+    if (addrMatch) addressString += addrMatch[1].trim();
+    if (cityMatch) addressString += ', ' + cityMatch[1].trim();
+    if (stateMatch) addressString += ', ' + stateMatch[1].trim();
+    if (zipMatch) addressString += ' ' + zipMatch[1].trim();
+    if (addressString) document.getElementById('addressDisplay').innerText = addressString.toUpperCase();
+
+    if (areaMatch) document.getElementById('areaDisplay').innerText = areaMatch[1].trim();
+
+    // Directions/Remarks
+    const remarksMatch = text.match(/Directions\s+([^\n\r]+)/i);
+    if (remarksMatch) document.getElementById('remarksDisplay').innerText = 'Directions: ' + remarksMatch[1].trim();
+
+    // Features extraction
+    const topoMatch = text.match(/TOPOGRAPHY\s+([^\n\r]+)/i);
+    if (topoMatch) document.getElementById('featTopo').innerText = 'Topography: ' + topoMatch[1].trim();
+
+    const waterMatch = text.match(/WATER\s+([^\n\r]+)/i);
+    if (waterMatch) document.getElementById('featWater').innerText = 'Water: ' + waterMatch[1].trim();
+
+    const sewerMatch = text.match(/SEWER\s+([^\n\r]+)/i);
+    if (sewerMatch) document.getElementById('featSewer').innerText = 'Sewer: ' + sewerMatch[1].trim();
+
+    const elecMatch = text.match(/ELECTRICITY\s+([^\n\r]+)/i);
+    if (elecMatch) document.getElementById('featElec').innerText = 'Electricity: ' + elecMatch[1].trim();
+
+    alert('MLS data successfully parsed!');
+  }
+</script>
+</body>
+</html>
