@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real Estate Ad Studio - Custom Brokerage & Agent Studio</title>
+  <title>Real Estate Ad Studio - Fully Editable Studio</title>
   <!-- Google Fonts -->
   <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:wght@300;400;700&family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
   <!-- Fabric.js Library for Canvas Editing -->
@@ -14,13 +14,13 @@
     body { font-family: 'Montserrat', sans-serif; background-color: #0f172a; color: #f8fafc; display: flex; height: 100vh; overflow: hidden; }
     
     /* Sidebar Controls */
-    #sidebar { width: 380px; background-color: #1e293b; padding: 20px; border-right: 1px solid #334155; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
-    #sidebar h2 { font-size: 1.2rem; color: #f59e0b; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid #334155; padding-bottom: 8px; }
-    .control-group { display: flex; flex-direction: column; gap: 6px; }
-    .control-group label { font-size: 0.85rem; font-weight: 600; color: #94a3b8; }
-    .control-group input, .control-group textarea, .control-group select { background: #0f172a; border: 1px solid #475569; color: #fff; padding: 10px; border-radius: 6px; font-size: 0.9rem; }
+    #sidebar { width: 400px; background-color: #1e293b; padding: 20px; border-right: 1px solid #334155; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    #sidebar h2 { font-size: 1.1rem; color: #f59e0b; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid #334155; padding-bottom: 6px; margin-bottom: 4px; }
+    .control-group { display: flex; flex-direction: column; gap: 4px; }
+    .control-group label { font-size: 0.8rem; font-weight: 600; color: #94a3b8; }
+    .control-group input, .control-group textarea { background: #0f172a; border: 1px solid #475569; color: #fff; padding: 8px; border-radius: 6px; font-size: 0.85rem; font-family: inherit; }
     
-    .btn { background: #173375; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 700; cursor: pointer; transition: background 0.2s; text-align: center; }
+    .btn { background: #173375; color: white; border: none; padding: 10px; border-radius: 6px; font-weight: 700; cursor: pointer; transition: background 0.2s; text-align: center; font-size: 0.85rem; }
     .btn:hover { background: #2563eb; }
     .btn-gold { background: #f59e0b; color: #000; }
     .btn-gold:hover { background: #d97706; }
@@ -36,61 +36,107 @@
 
   <!-- SIDEBAR CONTROL PANEL -->
   <div id="sidebar">
-    <h2>Ad Studio Controls</h2>
+    <h2>1. Top Header & Price</h2>
 
-    <!-- Listing & Brokerage Dynamic Inputs -->
     <div class="control-group">
-      <label>1. Update LISTED BY Name</label>
-      <input type="text" id="listedByInput" value="Aaron Pennington" placeholder="e.g. Aaron Pennington">
+      <label>Top Banner Tagline</label>
+      <input type="text" id="topBadgeInput" value="DONT MISS THIS OPPORTUNITY!!!">
     </div>
 
     <div class="control-group">
-      <label>2. Update BROKERED BY Name</label>
-      <input type="text" id="brokeredByInput" value="Pennington Properties" placeholder="e.g. Pennington Properties">
+      <label>Cursive Headline</label>
+      <textarea id="headlineInput" rows="2">Your Dream Build Lot in Scenic LaRue&#10;County!</textarea>
     </div>
 
     <div class="control-group">
-      <label>3. Agent Name</label>
-      <input type="text" id="agentInput" value="Patrick Washington" placeholder="e.g. Patrick Washington">
+      <label>Property Address Bar</label>
+      <input type="text" id="addressInput" value="LOT 21, LOW COUNTRY COURT, HODGENVILLE, KY., 42748">
+    </div>
+
+    <div style="display: flex; gap: 8px;">
+      <div class="control-group" style="flex: 1;">
+        <label>Price Tag</label>
+        <input type="text" id="priceInput" value="$  Price: $49,000">
+      </div>
+      <div class="control-group" style="flex: 1;">
+        <label>Lot Size Tag</label>
+        <input type="text" id="sizeInput" value="📐 Size: 0.82 AC">
+      </div>
+    </div>
+
+    <h2>2. Property Description & Details</h2>
+
+    <div class="control-group">
+      <label>Main Body Text (Description & Specs)</label>
+      <textarea id="bodyTextInput" rows="8">Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields! Here is your opportunity to build the home of your dreams on one of these newly developed lots nestled in the heart of scenic Larue County, Kentucky. These pristine, build-ready lots are situated in a peaceful rural setting while still offering convenient access to nearby amenities, schools, and commuter routes.
+
+Topography: Level
+Water: County
+Sewer: Septic System
+Electricity: Available - On Property
+Fence: None
+Outer Structures: None
+Location Features: County
+
+✔ Build-Ready Site          ✔ LaRue County Schools
+✔ Scenic Location             ✔ MLS #1234567</textarea>
+    </div>
+
+    <h2>3. Footer & Contact Info</h2>
+
+    <div style="display: flex; gap: 8px;">
+      <div class="control-group" style="flex: 1;">
+        <label>Listed By Name</label>
+        <input type="text" id="listedByInput" value="Aaron Pennington">
+      </div>
+      <div class="control-group" style="flex: 1;">
+        <label>Brokered By Name</label>
+        <input type="text" id="brokeredByInput" value="Pennington Properties">
+      </div>
     </div>
 
     <div class="control-group">
-      <label>4. Phone Number</label>
-      <input type="text" id="phoneInput" value="502-230-5113" placeholder="e.g. 502-230-5113">
+      <label>Agent Name</label>
+      <input type="text" id="agentInput" value="Patrick Washington">
     </div>
 
-    <div class="control-group">
-      <label>5. Email Address</label>
-      <input type="text" id="emailInput" value="CWHOMEKY@GMAIL.COM" placeholder="e.g. CWHOMEKY@GMAIL.COM">
+    <div style="display: flex; gap: 8px;">
+      <div class="control-group" style="flex: 1;">
+        <label>Phone Number</label>
+        <input type="text" id="phoneInput" value="502-230-5113">
+      </div>
+      <div class="control-group" style="flex: 1;">
+        <label>Email Address</label>
+        <input type="text" id="emailInput" value="CWHOMEKY@GMAIL.COM">
+      </div>
     </div>
 
-    <hr style="border-color: #334155;">
+    <h2>4. Photos & Media</h2>
 
     <div class="control-group">
-      <label>6. Add / Replace Property Photo</label>
+      <label>Add Property Image</label>
       <input type="file" id="imgUploader" accept="image/*">
     </div>
 
     <div class="control-group">
-      <label>7. Add Headshot Photo</label>
+      <label>Add Agent Headshot</label>
       <input type="file" id="headshotUploader" accept="image/*">
     </div>
 
     <div class="control-group">
-      <label>8. Add QR Code</label>
+      <label>Add QR Code / Logo</label>
       <input type="file" id="qrUploader" accept="image/*">
     </div>
 
-    <hr style="border-color: #334155;">
+    <h2>5. Canvas Controls</h2>
 
     <div class="control-group">
-      <label>Layer Management</label>
       <button class="btn" onclick="bringForward()">Bring Element Forward</button>
-      <button class="btn" onclick="sendBackward()" style="margin-top: 5px;">Send Element Backward</button>
-      <button class="btn btn-danger" onclick="deleteSelected()" style="margin-top: 5px;">Delete Selected Object</button>
+      <button class="btn" onclick="sendBackward()" style="margin-top: 4px;">Send Element Backward</button>
+      <button class="btn btn-danger" onclick="deleteSelected()" style="margin-top: 4px;">Delete Selected Object</button>
     </div>
 
-    <hr style="border-color: #334155;">
+    <hr style="border-color: #334155; margin: 6px 0;">
 
     <button class="btn btn-gold" onclick="exportAd()">📥 Download HD Ready Ad (PNG)</button>
   </div>
@@ -109,7 +155,8 @@
       preserveObjectStacking: true
     });
 
-    // Reference Variables for Dynamic Objects
+    // Reference Variables for ALL Canvas Text Objects
+    let topBadgeTextObj, headlineTextObj, addrTextObj, priceTextObj, sizeTextObj, bodyTextObj;
     let listedByTextObj, brokeredByTextObj, agentTextObj, phoneTextObj, emailTextObj, phoneBadgeObj;
 
     // Load Ad Template Elements
@@ -117,16 +164,15 @@
       // 1. Top Yellow Opportunity Badge
       const topBadge = new fabric.Rect({
         left: 250, top: 25, originX: 'center', originY: 'center',
-        width: 300, height: 28, rx: 14, ry: 14,
-        fill: '#FFC800'
+        width: 300, height: 28, rx: 14, ry: 14, fill: '#FFC800'
       });
-      const topBadgeText = new fabric.Text('DONT MISS THIS OPPORTUNITY!!!', {
+      topBadgeTextObj = new fabric.Text(document.getElementById('topBadgeInput').value, {
         left: 250, top: 25, originX: 'center', originY: 'center',
         fontSize: 12, fontFamily: 'Montserrat', fontWeight: '900', fill: '#000000'
       });
 
       // 2. Script Headline
-      const headline = new fabric.Text('Your Dream Build Lot in Scenic LaRue\nCounty!', {
+      headlineTextObj = new fabric.Text(document.getElementById('headlineInput').value, {
         left: 250, top: 85, originX: 'center', originY: 'center',
         fontSize: 28, fontFamily: 'Great Vibes', fill: '#FFFFFF', textAlign: 'center'
       });
@@ -136,7 +182,7 @@
         left: 250, top: 145, originX: 'center', originY: 'center',
         width: 450, height: 35, rx: 6, ry: 6, fill: '#FFFFFF'
       });
-      const addrText = new fabric.Text('LOT 21, LOW COUNTRY COURT, HODGENVILLE, KY., 42748', {
+      addrTextObj = new fabric.Text(document.getElementById('addressInput').value, {
         left: 250, top: 145, originX: 'center', originY: 'center',
         fontSize: 11, fontFamily: 'Montserrat', fontWeight: '800', fill: '#1E293B'
       });
@@ -146,7 +192,7 @@
         left: 150, top: 185, originX: 'center', originY: 'center',
         width: 170, height: 26, rx: 4, ry: 4, fill: '#0F2557'
       });
-      const priceText = new fabric.Text('$  Price: $49,000', {
+      priceTextObj = new fabric.Text(document.getElementById('priceInput').value, {
         left: 150, top: 185, originX: 'center', originY: 'center',
         fontSize: 12, fontFamily: 'Montserrat', fontWeight: '700', fill: '#FFFFFF'
       });
@@ -155,7 +201,7 @@
         left: 350, top: 185, originX: 'center', originY: 'center',
         width: 170, height: 26, rx: 4, ry: 4, fill: '#0F2557'
       });
-      const sizeText = new fabric.Text('📐 Size: 0.82 AC', {
+      sizeTextObj = new fabric.Text(document.getElementById('sizeInput').value, {
         left: 350, top: 185, originX: 'center', originY: 'center',
         fontSize: 12, fontFamily: 'Montserrat', fontWeight: '700', fill: '#FFFFFF'
       });
@@ -176,26 +222,12 @@
         width: 450, height: 380, rx: 8, ry: 8, fill: '#FFFFFF'
       });
 
-      const bodyText = new fabric.Textbox(
-        'Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields! Here is your opportunity to build the home of your dreams on one of these newly developed lots nestled in the heart of scenic LaRue County, Kentucky.\n\n' +
-        'Topography: Level\n' +
-        'Water: County\n' +
-        'Sewer: Septic System\n' +
-        'Electricity: Available - On Property\n' +
-        'Fence: None\n' +
-        'Outer Structures: None\n' +
-        'Location Features: County\n\n' +
-        '✔ Build-Ready Site          ✔ LaRue County Schools\n' +
-        '✔ Scenic Location             ✔ MLS #1234567',
-        {
-          left: 250, top: 690, originX: 'center', originY: 'center',
-          width: 410, fontSize: 13, fontFamily: 'Merriweather', fill: '#1E293B', lineHeight: 1.3
-        }
-      );
+      bodyTextObj = new fabric.Textbox(document.getElementById('bodyTextInput').value, {
+        left: 250, top: 690, originX: 'center', originY: 'center',
+        width: 410, fontSize: 13, fontFamily: 'Merriweather', fill: '#1E293B', lineHeight: 1.3
+      });
 
-      // 7. Dynamic Footer Elements (Editable via Sidebar Inputs)
-      
-      // Listed By Section
+      // 7. Footer Elements
       const listedLabel = new fabric.Text('LISTED BY:', {
         left: 110, top: 892, originX: 'left', originY: 'center',
         fontSize: 9, fontFamily: 'Montserrat', fontWeight: '600', fill: '#94A3B8'
@@ -205,7 +237,6 @@
         fontSize: 11, fontFamily: 'Montserrat', fontWeight: '800', fill: '#FFFFFF'
       });
 
-      // Brokered By Section
       const brokeredLabel = new fabric.Text('BROKERED BY:', {
         left: 110, top: 924, originX: 'left', originY: 'center',
         fontSize: 9, fontFamily: 'Montserrat', fontWeight: '600', fill: '#94A3B8'
@@ -215,7 +246,6 @@
         fontSize: 11, fontFamily: 'Montserrat', fontWeight: '800', fill: '#FFFFFF'
       });
 
-      // Agent Contact & Phone Badge Section
       agentTextObj = new fabric.Text('Call ' + document.getElementById('agentInput').value, {
         left: 110, top: 956, originX: 'left', originY: 'center',
         fontSize: 12, fontFamily: 'Montserrat', fontWeight: '800', fill: '#FFFFFF'
@@ -236,45 +266,35 @@
         fontSize: 9, fontFamily: 'Montserrat', fontWeight: '700', fill: '#94A3B8'
       });
 
-      // Initial badge adjustment
       phoneBadgeObj.set('width', phoneTextObj.width + 16);
 
-      // Add default elements to Canvas
+      // Add ALL elements to Canvas
       canvas.add(
-        topBadge, topBadgeText, headline, addrBg, addrText, 
-        priceBg, priceText, sizeBg, sizeText, 
-        frame1, frame2, cardBg, bodyText, 
+        topBadge, topBadgeTextObj, headlineTextObj, addrBg, addrTextObj, 
+        priceBg, priceTextObj, sizeBg, sizeTextObj, 
+        frame1, frame2, cardBg, bodyTextObj, 
         listedLabel, listedByTextObj, brokeredLabel, brokeredByTextObj,
         agentTextObj, phoneBadgeObj, phoneTextObj, emailTextObj
       );
     }
 
-    // Dynamic Sidebar Event Listeners
-    document.getElementById('listedByInput').addEventListener('input', function(e) {
-      listedByTextObj.set('text', e.target.value);
-      canvas.renderAll();
-    });
+    // Dynamic Sidebar Event Listeners for REAL-TIME Editing
+    document.getElementById('topBadgeInput').addEventListener('input', e => { topBadgeTextObj.set('text', e.target.value); canvas.renderAll(); });
+    document.getElementById('headlineInput').addEventListener('input', e => { headlineTextObj.set('text', e.target.value); canvas.renderAll(); });
+    document.getElementById('addressInput').addEventListener('input', e => { addrTextObj.set('text', e.target.value); canvas.renderAll(); });
+    document.getElementById('priceInput').addEventListener('input', e => { priceTextObj.set('text', e.target.value); canvas.renderAll(); });
+    document.getElementById('sizeInput').addEventListener('input', e => { sizeTextObj.set('text', e.target.value); canvas.renderAll(); });
+    document.getElementById('bodyTextInput').addEventListener('input', e => { bodyTextObj.set('text', e.target.value); canvas.renderAll(); });
 
-    document.getElementById('brokeredByInput').addEventListener('input', function(e) {
-      brokeredByTextObj.set('text', e.target.value);
-      canvas.renderAll();
-    });
-
-    document.getElementById('agentInput').addEventListener('input', function(e) {
-      agentTextObj.set('text', 'Call ' + e.target.value);
-      canvas.renderAll();
-    });
-
-    document.getElementById('phoneInput').addEventListener('input', function(e) {
+    document.getElementById('listedByInput').addEventListener('input', e => { listedByTextObj.set('text', e.target.value); canvas.renderAll(); });
+    document.getElementById('brokeredByInput').addEventListener('input', e => { brokeredByTextObj.set('text', e.target.value); canvas.renderAll(); });
+    document.getElementById('agentInput').addEventListener('input', e => { agentTextObj.set('text', 'Call ' + e.target.value); canvas.renderAll(); });
+    document.getElementById('phoneInput').addEventListener('input', e => {
       phoneTextObj.set('text', e.target.value);
       phoneBadgeObj.set('width', phoneTextObj.width + 16);
       canvas.renderAll();
     });
-
-    document.getElementById('emailInput').addEventListener('input', function(e) {
-      emailTextObj.set('text', '✉ ' + e.target.value);
-      canvas.renderAll();
-    });
+    document.getElementById('emailInput').addEventListener('input', e => { emailTextObj.set('text', '✉ ' + e.target.value); canvas.renderAll(); });
 
     // Dynamic Image Uploaders
     document.getElementById('imgUploader').addEventListener('change', function(e) {
@@ -322,7 +342,7 @@
       reader.readAsDataURL(file);
     });
 
-    // Layer Controls
+    // Layer & Deletion Controls
     function bringForward() {
       const activeObject = canvas.getActiveObject();
       if (activeObject) canvas.bringForward(activeObject);
@@ -345,7 +365,7 @@
       const dataURL = canvas.toDataURL({
         format: 'png',
         quality: 1.0,
-        multiplier: 2 // Output 2x resolution (1000x2500) for printing/posting
+        multiplier: 2 // High resolution output
       });
       const link = document.createElement('a');
       link.download = 'custom-property-ad.png';
