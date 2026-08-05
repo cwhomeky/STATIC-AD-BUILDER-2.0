@@ -3,297 +3,328 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Real Estate Ad Studio - Pennington Properties</title>
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Merriweather:wght@300;400;700&family=Montserrat:wght@600;800;900&display=swap" rel="stylesheet">
-  <!-- Fabric.js Library for Canvas Editing -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
-  
+  <title>Pro Realtor Universal Ad Studio</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: 'Montserrat', sans-serif; background-color: #0f172a; color: #f8fafc; display: flex; height: 100vh; overflow: hidden; }
-    
-    /* Sidebar Controls */
-    #sidebar { width: 360px; background-color: #1e293b; padding: 20px; border-right: 1px solid #334155; overflow-y: auto; display: flex; flex-direction: column; gap: 18px; }
-    #sidebar h2 { font-size: 1.2rem; color: #f59e0b; text-transform: uppercase; letter-spacing: 1px; border-bottom: 2px solid #334155; padding-bottom: 8px; }
-    .control-group { display: flex; flex-direction: column; gap: 6px; }
-    .control-group label { font-size: 0.85rem; font-weight: 600; color: #94a3b8; }
-    .control-group input, .control-group textarea, .control-group select { background: #0f172a; border: 1px solid #475569; color: #fff; padding: 10px; border-radius: 6px; font-size: 0.9rem; }
-    
-    .btn { background: #173375; color: white; border: none; padding: 12px; border-radius: 6px; font-weight: 700; cursor: pointer; transition: background 0.2s; text-align: center; }
-    .btn:hover { background: #2563eb; }
-    .btn-gold { background: #f59e0b; color: #000; }
-    .btn-gold:hover { background: #d97706; }
-    .btn-danger { background: #dc2626; }
-    .btn-danger:hover { background: #b91c1c; }
+    :root {
+      --primary-blue: #0033A0; /* Kentucky Blue */
+      --secondary-blue: #00205B;
+      --accent-color: #2563EB;
+      --bg-dark: #0F172A;
+      --panel-bg: #1E293B;
+      --text-light: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-color: #334155;
+    }
 
-    /* Canvas Work Area */
-    #workspace { flex: 1; background: #020617; display: flex; align-items: center; justify-content: center; padding: 20px; overflow: auto; position: relative; }
-    .canvas-container-wrapper { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7); border-radius: 8px; overflow: hidden; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-light);
+      display: flex;
+      min-height: 100vh;
+    }
+
+    .app-header {
+      grid-column: 1 / -1;
+      background-color: var(--secondary-blue);
+      color: #FFFFFF;
+      padding: 1.25rem 2rem;
+      border-bottom: 3px solid var(--primary-blue);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .app-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .app-container {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      width: 100%;
+      max-width: 1600px;
+      margin: 0 auto;
+      gap: 0;
+    }
+
+    .sidebar {
+      background-color: var(--panel-bg);
+      padding: 2rem;
+      border-right: 1px solid var(--border-color);
+      overflow-y: auto;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      margin-bottom: 0.5rem;
+      color: var(--text-muted);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 0.75rem;
+      background-color: var(--bg-dark);
+      border: 1px solid var(--border-color);
+      border-radius: 6px;
+      color: var(--text-light);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary-blue);
+    }
+
+    .inline-group {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .btn-generate {
+      width: 100%;
+      padding: 1rem;
+      background-color: var(--primary-blue);
+      color: #FFFFFF;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 1rem;
+      transition: background-color 0.2s;
+    }
+
+    .btn-generate:hover {
+      background-color: var(--accent-color);
+    }
+
+    .output-workspace {
+      padding: 2rem;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .preview-card {
+      background-color: var(--panel-bg);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 1.5rem;
+    }
+
+    .preview-card h2 {
+      font-size: 1.1rem;
+      color: var(--primary-blue);
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .copy-btn {
+      background-color: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-light);
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .copy-btn:hover {
+      background-color: var(--border-color);
+    }
+
+    .script-output {
+      white-space: pre-wrap;
+      font-family: monospace;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #E2E8F0;
+      background-color: var(--bg-dark);
+      padding: 1rem;
+      border-radius: 6px;
+    }
+
+    .ad-preview-box {
+      border: 2px solid var(--primary-blue);
+      background: linear-gradient(135deg, var(--secondary-blue), var(--bg-dark));
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+    }
+
+    .ad-preview-box .banner-title {
+      color: #FFFFFF;
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .ad-preview-box .banner-sub {
+      color: #94A3B8;
+      margin: 0.5rem 0 1rem 0;
+    }
   </style>
 </head>
 <body>
 
-  <!-- SIDEBAR CONTROL PANEL -->
-  <div id="sidebar">
-    <h2>Ad Studio Controls</h2>
+  <div style="width: 100%;">
+    <header class="app-header">
+      <h1>Pro Realtor Universal Ad Studio</h1>
+      <span style="font-size: 0.85rem; opacity: 0.8;">UK Blue Edition</span>
+    </header>
 
-    <div class="control-group">
-      <label>1. Add / Replace Property Photo</label>
-      <input type="file" id="imgUploader" accept="image/*">
-    </div>
+    <div class="app-container">
+      <!-- Input Sidebar -->
+      <aside class="sidebar">
+        <div class="form-group">
+          <label for="address">Property Address</label>
+          <input type="text" id="address" placeholder="e.g., 118 Blanket Court, Elizabethtown, KY">
+        </div>
 
-    <div class="control-group">
-      <label>2. Add Headshot Photo</label>
-      <input type="file" id="headshotUploader" accept="image/*">
-    </div>
+        <div class="inline-group">
+          <div class="form-group">
+            <label for="price">Listing Price</label>
+            <input type="text" id="price" placeholder="$349,900">
+          </div>
+          <div class="form-group">
+            <label for="specs">Beds / Baths</label>
+            <input type="text" id="specs" placeholder="4 Bed / 2.5 Bath">
+          </div>
+        </div>
 
-    <div class="control-group">
-      <label>3. Add QR Code</label>
-      <input type="file" id="qrUploader" accept="image/*">
-    </div>
+        <div class="form-group">
+          <label for="format">Ad Format Target</label>
+          <select id="format">
+            <option value="short-video">Short-Form Video (TikTok / Reels / Shorts)</option>
+            <option value="facebook-ad">Facebook / Instagram Feed Post</option>
+            <option value="open-house">Open House Announcement</option>
+          </select>
+        </div>
 
-    <hr style="border-color: #334155;">
+        <div class="form-group">
+          <label for="highlights">Key Features & Highlights</label>
+          <textarea id="highlights" rows="4" placeholder="- Open concept kitchen&#10;- Private fenced backyard&#10;- Newly upgraded flooring"></textarea>
+        </div>
 
-    <div class="control-group">
-      <label>Layer Management</label>
-      <button class="btn" onclick="bringForward()">Bring Element Forward</button>
-      <button class="btn" onclick="sendBackward()" style="margin-top: 5px;">Send Element Backward</button>
-      <button class="btn btn-danger" onclick="deleteSelected()" style="margin-top: 5px;">Delete Selected Object</button>
-    </div>
+        <div class="form-group">
+          <label for="cta">Call To Action (CTA)</label>
+          <input type="text" id="cta" value="Message me today to schedule a private walkthrough!">
+        </div>
 
-    <hr style="border-color: #334155;">
+        <button class="btn-generate" onclick="generateAdStudioOutput()">Generate Studio Assets</button>
+      </aside>
 
-    <button class="btn btn-gold" onclick="exportAd()">📥 Download HD Ready Ad (PNG)</button>
-  </div>
+      <!-- Preview Workspace -->
+      <main class="output-workspace">
+        
+        <!-- Generated Script Panel -->
+        <div class="preview-card">
+          <h2>
+            <span>Generated Production Script / Copy</span>
+            <button class="copy-btn" onclick="copyToClipboard('script-content')">Copy Script</button>
+          </h2>
+          <div id="script-content" class="script-output">Fill in the property details on the left and click "Generate Studio Assets" to create your content.</div>
+        </div>
 
-  <!-- CANVAS WORKSPACE -->
-  <div id="workspace">
-    <div class="canvas-container-wrapper">
-      <canvas id="adCanvas" width="500" height="1250"></canvas>
+        <!-- Visual Layout Spec Box -->
+        <div class="preview-card">
+          <h2>
+            <span>Visual Concept Mockup</span>
+          </h2>
+          <div class="ad-preview-box">
+            <div id="preview-title" class="banner-title">JUST LISTED</div>
+            <div id="preview-sub" class="banner-sub">Property details will populate here...</div>
+            <div style="color: #FFFFFF; font-weight: bold; font-size: 1.2rem;" id="preview-price">$000,000</div>
+          </div>
+        </div>
+
+      </main>
     </div>
   </div>
 
   <script>
-    // Initialize Fabric Canvas
-    const canvas = new fabric.Canvas('adCanvas', {
-      backgroundColor: '#173375',
-      preserveObjectStacking: true
-    });
+    function generateAdStudioOutput() {
+      const address = document.getElementById('address').value || '123 Main Street';
+      const price = document.getElementById('price').value || '$350,000';
+      const specs = document.getElementById('specs').value || '3 Bed / 2 Bath';
+      const format = document.getElementById('format').value;
+      const highlights = document.getElementById('highlights').value || '- Beautiful move-in ready home\n- Great location';
+      const cta = document.getElementById('cta').value || 'Call today for details!';
 
-    // Load Ad Template Elements
-    function initTemplate() {
-      // 1. Top Yellow Opportunity Badge
-      const topBadge = new fabric.Rect({
-        left: 250, top: 25, originX: 'center', originY: 'center',
-        width: 300, height: 28, rx: 14, ry: 14,
-        fill: '#FFC800'
-      });
-      const topBadgeText = new fabric.Text('DONT MISS THIS OPPORTUNITY!!!', {
-        left: 250, top: 25, originX: 'center', originY: 'center',
-        fontSize: 12, fontFamily: 'Montserrat', fontWeight: '900', fill: '#000000'
-      });
+      let scriptText = '';
 
-      // 2. Script Headline
-      const headline = new fabric.Text('Your Dream Build Lot in Scenic LaRue\nCounty!', {
-        left: 250, top: 85, originX: 'center', originY: 'center',
-        fontSize: 28, fontFamily: 'Great Vibes', fill: '#FFFFFF', textAlign: 'center'
-      });
+      if (format === 'short-video') {
+        scriptText = `[HOOOK - 0 to 3 SECONDS]
+(Visual: Point to camera or walk into open doorway)
+"Stop scrolling if you've been looking for the perfect home in this neighborhood!"
 
-      // 3. Address Pill Bar
-      const addrBg = new fabric.Rect({
-        left: 250, top: 145, originX: 'center', originY: 'center',
-        width: 450, height: 35, rx: 6, ry: 6, fill: '#FFFFFF'
-      });
-      const addrText = new fabric.Text('LOT 21, LOW COUNTRY COURT, HODGENVILLE, KY., 42748', {
-        left: 250, top: 145, originX: 'center', originY: 'center',
-        fontSize: 11, fontFamily: 'Montserrat', fontWeight: '800', fill: '#1E293B'
-      });
+[BODY - 4 to 15 SECONDS]
+(Visual: Fast cut transitions showcasing kitchen, living area, and backyard)
+"Welcome to ${address}! This property features ${specs} and is priced at ${price}."
 
-      // 4. Price & Size Pills
-      const priceBg = new fabric.Rect({
-        left: 150, top: 185, originX: 'center', originY: 'center',
-        width: 170, height: 26, rx: 4, ry: 4, fill: '#0F2557'
-      });
-      const priceText = new fabric.Text('$  Price: $49,000', {
-        left: 150, top: 185, originX: 'center', originY: 'center',
-        fontSize: 12, fontFamily: 'Montserrat', fontWeight: '700', fill: '#FFFFFF'
-      });
+Key Highlights:
+${highlights}
 
-      const sizeBg = new fabric.Rect({
-        left: 350, top: 185, originX: 'center', originY: 'center',
-        width: 170, height: 26, rx: 4, ry: 4, fill: '#0F2557'
-      });
-      const sizeText = new fabric.Text('📐 Size: 0.82 AC', {
-        left: 350, top: 185, originX: 'center', originY: 'center',
-        fontSize: 12, fontFamily: 'Montserrat', fontWeight: '700', fill: '#FFFFFF'
-      });
+[CALL TO ACTION - 15 to 30 SECONDS]
+(Visual: Pointing to screen text overlay)
+"${cta} Link in bio or drop a comment below for full details!"`;
+      } else if (format === 'open-house') {
+        scriptText = `🚨 OPEN HOUSE ANNOUNCEMENT 🚨
 
-      // 5. White Image Frames (Placeholders)
-      const frame1 = new fabric.Rect({
-        left: 130, top: 350, originX: 'center', originY: 'center',
-        width: 210, height: 280, rx: 8, ry: 8, fill: '#FFFFFF', stroke: '#CBD5E1', strokeWidth: 2
-      });
-      const frame2 = new fabric.Rect({
-        left: 370, top: 350, originX: 'center', originY: 'center',
-        width: 210, height: 280, rx: 8, ry: 8, fill: '#FFFFFF', stroke: '#CBD5E1', strokeWidth: 2
-      });
+📍 Location: ${address}
+💰 Offered at: ${price}
+🏡 Specs: ${specs}
 
-      // 6. Main Details Card
-      const cardBg = new fabric.Rect({
-        left: 250, top: 700, originX: 'center', originY: 'center',
-        width: 450, height: 380, rx: 8, ry: 8, fill: '#FFFFFF'
-      });
+Features You'll Love:
+${highlights}
 
-      const bodyText = new fabric.Textbox(
-        'Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields! Here is your opportunity to build the home of your dreams on one of these newly developed lots nestled in the heart of scenic LaRue County, Kentucky.\n\n' +
-        'Topography: Level\n' +
-        'Water: County\n' +
-        'Sewer: Septic System\n' +
-        'Electricity: Available - On Property\n' +
-        'Fence: None\n' +
-        'Outer Structures: None\n' +
-        'Location Features: County\n\n' +
-        '✔ Build-Ready Site          ✔ LaRue County Schools\n' +
-        '✔ Scenic Location             ✔ MLS #1234567',
-        {
-          left: 250, top: 690, originX: 'center', originY: 'center',
-          width: 410, fontSize: 13, fontFamily: 'Merriweather', fill: '#1E293B', lineHeight: 1.3
-        }
-      );
+🗓 Join us for the live walk-through event this weekend!
+👉 ${cta}`;
+      } else {
+        scriptText = `🏡 JUST LISTED | ${address}
 
-      // 7. Footer Contact Bar
-      const phoneBadge = new fabric.Rect({
-        left: 340, top: 928, originX: 'center', originY: 'center',
-        width: 140, height: 22, rx: 3, ry: 3, fill: '#800000'
-      });
-      
-     // Footer / Broker Information (Editable Textbox)
-    const footerText = new fabric.Textbox(
-      'Listed by: Pennington Properties\n' +
-      'Brokered by: Pennington Properties', 
-      {
-        left: 20,
-        top: height - 60,
-        fontSize: 14,
-        fill: '#333333',
-        width: width - 40,
-        editable: true,
-        isEditing: false
+Offered at ${price} | ${specs}
+
+If you are looking for quality and comfort, this home has it all:
+${highlights}
+
+📩 ${cta} Contact us direct for photos and full details!`;
       }
-    );
 
-    // Agent Information (Editable Textbox)
-    const agentText = new fabric.Textbox(
-      'Agent: Patrick C. Washington\n' +
-      'Phone: (555) 000-0000', 
-      {
-        left: 20,
-        top: height - 100,
-        fontSize: 16,
-        fontWeight: 'bold',
-        fill: '#000000',
-        width: width - 40,
-        editable: true,
-        isEditing: false
-      }
-    );
-
-    canvas.add(footerText);
-    canvas.add(agentText);
-        {
-          left: 280, top: 930, originX: 'center', originY: 'center',
-          width: 300, fontSize: 11, fontFamily: 'Montserrat', fontWeight: '700', fill: '#FFFFFF', lineHeight: 1.3
-        }
-      );
-
-      // Add default elements to Canvas
-      canvas.add(
-        topBadge, topBadgeText, headline, addrBg, addrText, 
-        priceBg, priceText, sizeBg, sizeText, 
-        frame1, frame2, cardBg, bodyText, phoneBadge, footerText
-      );
+      document.getElementById('script-content').textContent = scriptText;
+      document.getElementById('preview-title').textContent = format === 'open-house' ? 'OPEN HOUSE' : 'JUST LISTED';
+      document.getElementById('preview-sub').textContent = `${address} • ${specs}`;
+      document.getElementById('preview-price').textContent = price;
     }
 
-    // Dynamic Image Uploaders
-    document.getElementById('imgUploader').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(f) {
-        fabric.Image.fromURL(f.target.result, function(img) {
-          img.scaleToWidth(200);
-          img.set({ left: 250, top: 350, originX: 'center', originY: 'center' });
-          canvas.add(img);
-          canvas.setActiveObject(img);
-        });
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('headshotUploader').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(f) {
-        fabric.Image.fromURL(f.target.result, function(img) {
-          img.scaleToWidth(90);
-          img.set({ left: 60, top: 920, originX: 'center', originY: 'center' });
-          canvas.add(img);
-          canvas.setActiveObject(img);
-        });
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById('qrUploader').addEventListener('change', function(e) {
-      const file = e.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = function(f) {
-        fabric.Image.fromURL(f.target.result, function(img) {
-          img.scaleToWidth(80);
-          img.set({ left: 440, top: 920, originX: 'center', originY: 'center' });
-          canvas.add(img);
-          canvas.setActiveObject(img);
-        });
-      };
-      reader.readAsDataURL(file);
-    });
-
-    // Layer Controls
-    function bringForward() {
-      const activeObject = canvas.getActiveObject();
-      if (activeObject) canvas.bringForward(activeObject);
-    }
-
-    function sendBackward() {
-      const activeObject = canvas.getActiveObject();
-      if (activeObject) canvas.sendBackwards(activeObject);
-    }
-
-    function deleteSelected() {
-      const activeObject = canvas.getActiveObject();
-      if (activeObject) canvas.remove(activeObject);
-    }
-
-    // Export Canvas to HD PNG
-    function exportAd() {
-      canvas.discardActiveObject();
-      canvas.renderAll();
-      const dataURL = canvas.toDataURL({
-        format: 'png',
-        quality: 1.0,
-        multiplier: 2 // Output 2x resolution (1000x2500) for printing/posting
+    function copyToClipboard(elementId) {
+      const text = document.getElementById(elementId).textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Copied script to clipboard!');
       });
-      const link = document.createElement('a');
-      link.download = 'pennington-property-ad.png';
-      link.href = dataURL;
-      link.click();
     }
-
-    // Initialize Template on Load
-    initTemplate();
   </script>
 </body>
 </html>
