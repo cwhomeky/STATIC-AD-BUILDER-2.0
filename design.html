@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate Flyer Generator - Exact Template</title>
+
+<!-- External Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Georgia:ital,wght@0,400;0,700;1,400&family=Trebuchet+MS:wght@700&display=swap" rel="stylesheet">
+
+<!-- html2canvas Library for Exporting HTML to PNG/JPG -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+
+<style>
+  :root {
+    --navy-bg: #19388a;
+    --gold-tag: #f1b418;
+    --pill-dark-blue: #0f245c;
+    --card-white: #ffffff;
+    --text-dark: #222222;
+    --danger-red: #d9534f;
+    --success-green: #27ae60;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background-color: #dcdfe3;
+    margin: 0;
+    padding: 20px;
+    font-family: Arial, sans-serif;
+    display: flex;
+    gap: 25px;
+    justify-content: center;
+  }
+
+  /* Sidebar Controls */
+  .sidebar {
+    width: 380px;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+    height: fit-content;
+  }
+
+  .sidebar h2 {
+    margin-top: 15px;
+    margin-bottom: 8px;
+    color: var(--navy-bg);
+    font-size: 16px;
+    border-bottom: 2px solid var(--navy-bg);
+    padding-bottom: 6px;
+  }
+
+  .sidebar h2:first-of-type {
+    margin-top: 0;
+  }
+
+  textarea {
+    width: 100%;
+    height: 100px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 12px;
+    resize: vertical;
+  }
+
+  button {
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 4px;
+    border: none;
+    transition: background 0.2s;
+  }
+
+  .btn-action {
+    width: 100%;
+    padding: 12px;
+    background-color: var(--navy-bg);
+    color: white;
+    font-size: 14px;
+    margin-top: 8px;
+  }
+
+  .btn-action:hover { background-color: #102661; }
+
+  .btn-download-container {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .btn-download {
+    flex: 1;
+    padding: 12px;
+    background-color: var(--success-green);
+    color: white;
+    font-size: 13px;
+  }
+
+  .btn-download:hover { background-color: #1e8449; }
+
+  /* Toolbar Controls */
+  .toolbar {
+    background: #f4f6f9;
+    border: 1px solid #ddd;
+    padding: 12px;
+    border-radius: 6px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .tool-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .tool-group.full-width {
+    grid-column: span 2;
+  }
+
+  .tool-group label {
+    font-size: 11px;
+    font-weight: bold;
+    color: #555;
+  }
+
+  .tool-group input, .tool-group select {
+    padding: 6px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 12px;
+  }
+
+  /* Main Canvas Container */
+  .canvas-wrapper {
+    width: 460px;
+    background-color: var(--navy-bg);
+    padding: 20px 18px;
+    border-radius: 4px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    position: relative;
+  }
+
+  /* Deletable / Hoverable Element Blocks */
+  .flyer-block {
+    position: relative;
+    border: 1px dashed transparent;
+  }
+
+  .flyer-block:hover {
+    border-color: var(--gold-tag);
+    background: rgba(255, 255, 255, 0.04);
+  }
+
+  .flyer-block.selected {
+    border: 1px solid var(--gold-tag) !important;
+  }
+
+  .btn-delete {
+    display: none;
+    position: absolute;
+    top: -8px;
+    right: -8px;
+    background: var(--danger-red);
+    color: white;
+    border: none;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+    z-index: 99;
+  }
+
+  .flyer-block:hover .btn-delete { display: block; }
+
+  /* Inline Text Formatting */
+  [contenteditable="true"] {
+    outline: none;
+  }
+
+  /* Layout Styling */
+  .gold-pill-tag {
+    background-color: var(--gold-tag);
+    color: #000;
+    text-align: center;
+    font-family: 'Trebuchet MS', sans-serif;
+    font-weight: bold;
+    font-size: 13px;
+    padding: 6px 16px;
+    border-radius: 20px;
+    letter-spacing: 0.5px;
+    width: 80%;
+    margin: 0 auto;
+    display: block;
+  }
+
+  .script-headline {
+    color: #ffffff;
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    text-align: center;
+    line-height: 1.1;
+    margin: 6px 0;
+  }
+
+  .address-card {
+    background: white;
+    color: #000;
+    text-align: center;
+    font-family: 'Georgia', serif;
+    font-weight: bold;
+    font-size: 14px;
+    padding: 8px;
+    border-radius: 4px;
+    letter-spacing: 0.5px;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .stat-pill {
+    flex: 1;
+    background: var(--pill-dark-blue);
+    color: white;
+    text-align: center;
+    padding: 6px 10px;
+    border-radius: 4px;
+    font-family: 'Georgia', serif;
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .photos-card {
+    background: white;
+    padding: 10px;
+    border-radius: 8px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .photo-frame {
+    width: 100%;
+    height: 220px;
+    background: #eef1f5;
+    border: 1px dashed #bbb;
+    border-radius: 6px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .photo-frame img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    transition: transform 0.1s;
+  }
+
+  .photo-frame input[type="file"] {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    opacity: 0;
+    cursor: pointer;
+    z-index: 5;
+  }
+
+  .details-card {
+    background: white;
+    border-radius: 8px;
+    padding: 18px 16px;
+    color: var(--text-dark);
+    font-family: 'Georgia', serif;
+    font-size: 13.5px;
+    line-height: 1.55;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px 12px;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 12px;
+    margin-top: 14px;
+    font-weight: bold;
+    font-size: 12.5px;
+  }
+
+  .feature-item::before {
+    content: "✓ ";
+    color: #19388a;
+  }
+
+  .footer-agent-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: white;
+    font-family: 'Georgia', serif;
+    margin-top: 5px;
+  }
+
+  .headshot-box {
+    width: 70px;
+    height: 70px;
+    border-radius: 50%;
+    border: 2px solid white;
+    overflow: hidden;
+    position: relative;
+    background: #ccc;
+    flex-shrink: 0;
+  }
+
+  .headshot-box img { width: 100%; height: 100%; object-fit: cover; }
+  .headshot-box input[type="file"] {
+    position: absolute; width: 100%; height: 100%; opacity: 0; cursor: pointer;
+  }
+
+  .agent-details {
+    flex: 1;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+  .agent-details .name-line {
+    font-size: 13px;
+    font-weight: bold;
+  }
+
+  .qr-box {
+    width: 60px;
+    height: 60px;
+    background: white;
+    border-radius: 4px;
+    padding: 3px;
+    position: relative;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .qr-box svg { width: 100%; height: 100%; }
+
+  .pennblack-logo-wrapper {
+    width: 100%;
+    text-align: center;
+    margin-top: 10px;
+    position: relative;
+  }
+
+  .pennblack-logo-wrapper img {
+    max-width: 200px;
+    max-height: 45px;
+    object-fit: contain;
+  }
+
+  .pennblack-upload-trigger {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  /* Utility Class Used During Export */
+  .exporting .btn-delete { display: none !important; }
+  .exporting .flyer-block { border-color: transparent !important; }
+  .exporting input[type="file"] { display: none !important; }
+</style>
+</head>
+<body>
+
+  <!-- Controls Panel -->
+  <div class="sidebar">
+    <h2>Save & Export Options</h2>
+    <div class="btn-download-container">
+      <button class="btn-download" onclick="exportFlyer('png')">Save as PNG</button>
+      <button class="btn-download" style="background-color: #2980b9;" onclick="exportFlyer('jpg')">Save as JPG</button>
+    </div>
+
+    <h2>MLS Quick Auto-Fill</h2>
+    <textarea id="mlsInput" placeholder="Paste full MLS raw text here..."></textarea>
+    <button class="btn-action" onclick="parseMLSText()">Auto-Fill Ad Layout</button>
+
+    <!-- Text Formatting Section -->
+    <h2>Text Formatting Toolbar</h2>
+    <div class="toolbar">
+      <div class="tool-group full-width">
+        <label>Font Family</label>
+        <select id="fontSelect" onchange="applyStyle('fontFamily', this.value)">
+          <option value="'Georgia', serif">Georgia (Default Body)</option>
+          <option value="'Great Vibes', cursive">Great Vibes (Script Title)</option>
+          <option value="'Trebuchet MS', sans-serif">Trebuchet MS (Pill Tags)</option>
+          <option value="Arial, sans-serif">Arial</option>
+        </select>
+      </div>
+
+      <div class="tool-group">
+        <label>Font Size (px)</label>
+        <input type="number" min="8" max="72" value="14" onchange="applyStyle('fontSize', this.value + 'px')">
+      </div>
+
+      <div class="tool-group">
+        <label>Text Color</label>
+        <input type="color" value="#000000" onchange="applyStyle('color', this.value)">
+      </div>
+
+      <div class="tool-group full-width">
+        <label>Background Color</label>
+        <input type="color" value="#ffffff" onchange="applyStyle('backgroundColor', this.value)">
+      </div>
+    </div>
+
+    <!-- Photo Adjustments Section -->
+    <h2>Photo Adjustments</h2>
+    <div class="toolbar">
+      <div class="tool-group full-width">
+        <label>Select Photo to Adjust</label>
+        <select id="photoSelect" onchange="loadPhotoSliders()">
+          <option value="img1">Photo 1 (Left)</option>
+          <option value="img2">Photo 2 (Right)</option>
+        </select>
+      </div>
+
+      <div class="tool-group full-width">
+        <label>Zoom / Scale</label>
+        <input type="range" id="zoomSlider" min="0.5" max="3" step="0.1" value="1" oninput="updatePhotoTransform()">
+      </div>
+
+      <div class="tool-group full-width">
+        <label>Rotate (Degrees)</label>
+        <input type="range" id="rotateSlider" min="0" max="360" step="5" value="0" oninput="updatePhotoTransform()">
+      </div>
+    </div>
+  </div>
+
+  <!-- Printable / Editable Flyer Canvas -->
+  <div class="canvas-wrapper" id="flyerCanvas">
+    
+    <!-- Gold Top Tag -->
+    <div class="flyer-block" onclick="setActiveBlock(this)">
+      <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+      <div class="gold-pill-tag" contenteditable="true">DONT MISS THIS OPPORTUNITY!!!</div>
+    </div>
+
+    <!-- Script Title -->
+    <div class="flyer-block" onclick="setActiveBlock(this)">
+      <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+      <div class="script-headline" contenteditable="true" id="headlineField">Your Dream Build Lot in Scenic LaRue County!</div>
+    </div>
+
+    <!-- Address Box -->
+    <div class="flyer-block" onclick="setActiveBlock(this)">
+      <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+      <div class="address-card" contenteditable="true" id="addressField">LOT 21, LOW COUNTRY COURT, HODGENVILLE, KY., 42748</div>
+    </div>
+
+    <!-- Price and Size Stats -->
+    <div class="flyer-block" onclick="setActiveBlock(this)">
+      <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+      <div class="stats-row">
+        <div class="stat-pill"><span style="color:#2ECC71;">$</span> Price: <span contenteditable="true" id="priceField">$49,000</span></div>
+        <div class="stat-pill">📐 Size: <span contenteditable="true" id="sizeField">0.82 AC</span></div>
+      </div>
+    </div>
+
+    <!-- Dual Photo Display Card -->
+    <div class="flyer-block">
+      <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+      <div class="photos-card">
+        <div class="photo-frame">
+          <input type="file" accept="image/*" onchange="uploadImage(event, 'img1')">
+          <img id="img1" src="" style="display:none;">
+          <span style="font-size:10px; color:#999;" id="hint1">Click to Upload Photo 1</span>
+        </div>
+
+        <div class="photo-frame">
+          <input type="file" accept="image/*" onchange="uploadImage(event, 'img2')">
+          <img id="img2" src="" style="display:none;">
+          <span style="font-size:10px; color:#999;" id="hint2">Click to Upload Photo 2</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Remarks & Property Features Card -->
+    <div class="flyer-block" onclick="setActiveBlock(this)">
+      <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+      <div class="details-card">
+        <div contenteditable="true" id="remarksField">
+          Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields! Here is your opportunity to build the home of your dreams on one of these newly developed lots nestled in the heart of scenic Larue County, Kentucky. These pristine, build-ready lots are situated in a peaceful rural setting while still offering convenient access to nearby amenities, schools, and commuter routes.
+        </div>
+        <br>
+        <div id="specsBlock" contenteditable="true">
+          Topography: Level<br>
+          Water: County<br>
+          Sewer: Septic System<br>
+          Electricity: Available - On Property<br>
+          Fence: None<br>
+          Outer Structures: None<br>
+          Location Features: County
+        </div>
+
+        <div class="features-grid">
+          <div class="feature-item" contenteditable="true">Build-Ready Site</div>
+          <div class="feature-item" contenteditable="true">LaRue County Schools</div>
+          <div class="feature-item" contenteditable="true">Scenic Location</div>
+          <div class="feature-item" contenteditable="true" id="mlsNumField">MLS #1234567</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Agent Profile Footer -->
+    <div class="flyer-block" onclick="setActiveBlock(this)">
+      <button class="btn-delete" onclick="deleteBlock(this)">×</button>
+      <div class="footer-agent-row">
+        <div class="headshot-box">
+          <input type="file" accept="image/*" onchange="uploadImage(event, 'headshot')">
+          <img id="headshot" src="" style="display:none;">
+        </div>
+
+        <div class="agent-details">
+          <div>Listed & Brokered by: <span contenteditable="true" id="brokerField">Pennington Properties</span></div>
+          <div class="name-line">Call <span contenteditable="true" id="agentField">Patrick Washington</span> | <span contenteditable="true">(502) 230-8636</span></div>
+          <div contenteditable="true">CWHOMEKY@GMAIL.COM</div>
+        </div>
+
+        <!-- Zero-CORS Local Inline SVG QR Code Generator -->
+        <div class="qr-box" id="qrContainer"></div>
+      </div>
+    </div>
+
+    <!-- PENNBLACK Logo Anchor at Bottom -->
+    <div class="pennblack-logo-wrapper">
+      <input type="file" class="pennblack-upload-trigger" accept="image/*" onchange="uploadLogoImage(event)">
+      <img id="pennblackLogo" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='200' height='40'><rect width='200' height='40' fill='%23000'/><text x='10' y='26' fill='%23e61c24' font-family='Arial' font-size='16' font-weight='bold'>PENNINGTON PROPERTIES</text></svg>" alt="Pennington Properties">
+    </div>
+
+  </div>
+
+<script>
+  let activeBlock = null;
+  const photoTransforms = {
+    img1: { scale: 1, rot: 0 },
+    img2: { scale: 1, rot: 0 }
+  };
+
+  // Generate zero-CORS local SVG QR code on initialization
+  function generateLocalQR() {
+    const container = document.getElementById('qrContainer');
+    container.innerHTML = `
+      <svg viewBox="0 0 29 29" width="100%" height="100%" shape-rendering="crispEdges">
+        <path fill="#ffffff" d="M0 0h29v29H0z"/>
+        <path fill="#000000" d="M1 1h7v7H1zM3 3v3h3V3zM21 1h7v7h-7zM23 3v3h3V3zM1 21h7v7H1zM3 23v3h3v-3zM10 1h2v2h-2zM14 1h2v3h-2zM18 1h2v2h-2zM10 4h3v2h-3zM17 4h3v2h-3zM10 7h2v2h-2zM13 7h4v2h-4zM18 7h2v2h-2zM1 10h2v2H1zM4 10h2v2H4zM7 10h2v2H7zM11 10h3v2h-3zM15 10h2v2h-2zM18 10h3v2h-3zM22 10h2v2h-2zM25 10h3v2h-3zM2 13h3v2H2zM6 13h2v2H6zM9 13h3v2H9zM14 13h2v2h-2zM17 13h3v2h-3zM22 13h2v2h-2zM25 13h2v2h-2zM1 16h2v2H1zM5 16h2v2H5zM8 16h2v2H8zM11 16h3v2h-3zM16 16h2v2h-2zM19 16h3v2h-3zM23 16h2v2h-2zM26 16h2v2h-2zM10 19h2v2h-2zM13 19h3v2h-3zM18 19h2v2h-2zM21 19h2v2h-2zM24 19h3v2h-3zM10 22h3v2h-3zM15 22h2v2h-2zM19 22h2v2h-2zM22 22h3v2h-3zM10 25h2v3h-2zM13 25h2v3h-2zM16 25h3v3h-3zM20 25h2v3h-2zM23 25h4v3h-4z"/>
+      </svg>;
+  }
+  generateLocalQR();
+
+  function setActiveBlock(block) {
+    if (activeBlock) activeBlock.classList.remove('selected');
+    activeBlock = block;
+    activeBlock.classList.add('selected');
+  }
+
+  function applyStyle(prop, val) {
+    if (!activeBlock) return;
+    const editableTarget = activeBlock.querySelector('[contenteditable="true"]') || activeBlock;
+    editableTarget.style[prop] = val;
+  }
+
+  function deleteBlock(btn) {
+    btn.parentElement.remove();
+  }
+
+  // Converts uploaded files into local Base64 strings to eliminate CORS security blocks
+  function uploadImage(evt, imgId) {
+    if (evt.target.files && evt.target.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById(imgId);
+        img.src = e.target.result;
+        img.style.display = 'block';
+        const hint = document.getElementById('hint' + imgId.replace('img', ''));
+        if (hint) hint.style.display = 'none';
+      };
+      reader.readAsDataURL(evt.target.files[0]);
+    }
+  }
+
+  function uploadLogoImage(evt) {
+    if (evt.target.files && evt.target.files[0]) {
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const logoImg = document.getElementById('pennblackLogo');
+        logoImg.src = e.target.result;
+      };
+      reader.readAsDataURL(evt.target.files[0]);
+    }
+  }
+
+  function loadPhotoSliders() {
+    const selectedPhotoId = document.getElementById('photoSelect').value;
+    const current = photoTransforms[selectedPhotoId];
+    document.getElementById('zoomSlider').value = current.scale;
+    document.getElementById('rotateSlider').value = current.rot;
+  }
+
+  function updatePhotoTransform() {
+    const selectedPhotoId = document.getElementById('photoSelect').value;
+    const zoomVal = document.getElementById('zoomSlider').value;
+    const rotateVal = document.getElementById('rotateSlider').value;
+
+    photoTransforms[selectedPhotoId].scale = zoomVal;
+    photoTransforms[selectedPhotoId].rot = rotateVal;
+
+    const img = document.getElementById(selectedPhotoId);
+    if (img) {
+      img.style.transform = `scale(${zoomVal}) rotate(${rotateVal}deg)`;
+    }
+  }
+
+  function parseMLSText() {
+    const raw = document.getElementById('mlsInput').value;
+    if (!raw.trim()) { alert('Please paste MLS text into the box.'); return; }
+
+    const priceMatch = raw.match(/(?:List Price|Original Price|Price)[:\s]*\$?\s*([\d,]+)/i);
+    const addressMatch = raw.match(/(?:Address)[:\s]*([^\n\r]+)/i);
+    const cityMatch = raw.match(/(?:City)[:\s]*([^\n\r]+)/i);
+    const stateMatch = raw.match(/(?:State)[:\s]*([^\n\r]+)/i);
+    const zipMatch = raw.match(/(?:Zip)[:\s]*([^\n\r]+)/i);
+    const acresMatch = raw.match(/([\d\.]+)\s*(?:Acres|AC|Acreage)/i);
+    const agentMatch = raw.match(/(?:List Agent|Agent)[:\s]*([^\n\r]+)/i);
+    const mlsMatch = raw.match(/(?:MLS\s*#?|Listing\s*#)[:\s]*(\d+)/i);
+
+    if (priceMatch) document.getElementById('priceField').innerText = '$' + priceMatch[1];
+    if (acresMatch) document.getElementById('sizeField').innerText = acresMatch[1] + ' AC';
+    if (agentMatch) document.getElementById('agentField').innerText = agentMatch[1].trim();
+    if (mlsMatch) document.getElementById('mlsNumField').innerText = 'MLS #' + mlsMatch[1];
+
+    let fullAddress = '';
+    if (addressMatch) fullAddress += addressMatch[1].trim();
+    if (cityMatch) fullAddress += ', ' + cityMatch[1].trim();
+    if (stateMatch) fullAddress += ', ' + stateMatch[1].trim();
+    if (zipMatch) fullAddress += ' ' + zipMatch[1].trim();
+    if (fullAddress) document.getElementById('addressField').innerText = fullAddress.toUpperCase();
+
+    alert('MLS details populated into flyer template successfully!');
+  }
+
+  /* Robust Image Export Function */
+  function exportFlyer(format) {
+    const flyerCanvas = document.getElementById('flyerCanvas');
+    
+    if (activeBlock) activeBlock.classList.remove('selected');
+    flyerCanvas.classList.add('exporting');
+
+    html2canvas(flyerCanvas, {
+      scale: 3,
+      useCORS: true,
+      allowTaint: false,
+      backgroundColor: '#19388a',
+      logging: false
+    }).then(canvas => {
+      const mimeType = format === 'jpg' ? 'image/jpeg' : 'image/png';
+      const fileExt = format === 'jpg' ? 'jpg' : 'png';
+      
+      const link = document.createElement('a');
+      link.download = `Real_Estate_Ad_${Date.now()}.${fileExt}`;
+      link.href = canvas.toDataURL(mimeType, 0.95);
+      link.click();
+
+      flyerCanvas.classList.remove('exporting');
+    }).catch(err => {
+      console.error('Export Error:', err);
+      alert('Error generating image: ' + err.message);
+      flyerCanvas.classList.remove('exporting');
+    });
+  }
+</script>
+</body>
+</html>
