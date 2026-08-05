@@ -3,327 +3,691 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pro Realtor Universal Ad Studio</title>
+  <title>Interactive Real Estate Flyer Builder</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Montserrat:wght@400;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,400&display=swap" rel="stylesheet">
+  
   <style>
-    :root {
-      --primary-blue: #0033A0; /* Kentucky Blue */
-      --secondary-blue: #00205B;
-      --accent-color: #2563EB;
-      --bg-dark: #0F172A;
-      --panel-bg: #1E293B;
-      --text-light: #F8FAFC;
-      --text-muted: #94A3B8;
-      --border-color: #334155;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-    }
-
+    /* Global & Print Reset */
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      background-color: var(--bg-dark);
-      color: var(--text-light);
-      display: flex;
-      min-height: 100vh;
-    }
-
-    .app-header {
-      grid-column: 1 / -1;
-      background-color: var(--secondary-blue);
-      color: #FFFFFF;
-      padding: 1.25rem 2rem;
-      border-bottom: 3px solid var(--primary-blue);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .app-header h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      letter-spacing: 0.5px;
-    }
-
-    .app-container {
-      display: grid;
-      grid-template-columns: 420px 1fr;
-      width: 100%;
-      max-width: 1600px;
-      margin: 0 auto;
-      gap: 0;
-    }
-
-    .sidebar {
-      background-color: var(--panel-bg);
-      padding: 2rem;
-      border-right: 1px solid var(--border-color);
-      overflow-y: auto;
-    }
-
-    .form-group {
-      margin-bottom: 1.25rem;
-    }
-
-    label {
-      display: block;
-      font-size: 0.85rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.5px;
-      margin-bottom: 0.5rem;
-      color: var(--text-muted);
-    }
-
-    input, select, textarea {
-      width: 100%;
-      padding: 0.75rem;
-      background-color: var(--bg-dark);
-      border: 1px solid var(--border-color);
-      border-radius: 6px;
-      color: var(--text-light);
-      font-size: 0.95rem;
-      outline: none;
-      transition: border-color 0.2s;
-    }
-
-    input:focus, select:focus, textarea:focus {
-      border-color: var(--primary-blue);
-    }
-
-    .inline-group {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
-    }
-
-    .btn-generate {
-      width: 100%;
-      padding: 1rem;
-      background-color: var(--primary-blue);
-      color: #FFFFFF;
-      border: none;
-      border-radius: 6px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 1rem;
-      transition: background-color 0.2s;
-    }
-
-    .btn-generate:hover {
-      background-color: var(--accent-color);
-    }
-
-    .output-workspace {
-      padding: 2rem;
-      overflow-y: auto;
+      background-color: #0f172a;
+      font-family: 'Montserrat', sans-serif;
       display: flex;
       flex-direction: column;
-      gap: 1.5rem;
-    }
-
-    .preview-card {
-      background-color: var(--panel-bg);
-      border: 1px solid var(--border-color);
-      border-radius: 8px;
-      padding: 1.5rem;
-    }
-
-    .preview-card h2 {
-      font-size: 1.1rem;
-      color: var(--primary-blue);
-      margin-bottom: 1rem;
-      display: flex;
-      justify-content: space-between;
       align-items: center;
+      padding: 20px;
+      color: #333;
     }
 
-    .copy-btn {
-      background-color: transparent;
-      border: 1px solid var(--border-color);
-      color: var(--text-light);
-      padding: 0.4rem 0.8rem;
-      border-radius: 4px;
-      font-size: 0.8rem;
-      cursor: pointer;
-    }
-
-    .copy-btn:hover {
-      background-color: var(--border-color);
-    }
-
-    .script-output {
-      white-space: pre-wrap;
-      font-family: monospace;
-      font-size: 0.95rem;
-      line-height: 1.6;
-      color: #E2E8F0;
-      background-color: var(--bg-dark);
-      padding: 1rem;
-      border-radius: 6px;
-    }
-
-    .ad-preview-box {
-      border: 2px solid var(--primary-blue);
-      background: linear-gradient(135deg, var(--secondary-blue), var(--bg-dark));
-      padding: 1.5rem;
+    /* Top Control Toolbar */
+    .toolbar {
+      background: #1e293b;
+      padding: 12px 24px;
       border-radius: 8px;
-      text-align: center;
+      margin-bottom: 20px;
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+    .toolbar button {
+      background: #2563eb;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background 0.2s;
+    }
+    .toolbar button:hover { background: #1d4ed8; }
+    .toolbar button.btn-print { background: #10b981; }
+    .toolbar button.btn-print:hover { background: #059669; }
+
+    /* Flyer Main Container */
+    .flyer-container {
+      width: 750px;
+      background-color: #1a3680; /* Deep Royal Blue */
+      padding: 24px;
+      border-radius: 12px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+      position: relative;
+      color: #ffffff;
     }
 
-    .ad-preview-box .banner-title {
-      color: #FFFFFF;
-      font-size: 1.5rem;
+    /* Helper Hover Container for Deletion */
+    .editable-wrapper {
+      position: relative;
+      border: 1px dashed transparent;
+      transition: border 0.2s;
+    }
+    .editable-wrapper:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+    .card .editable-wrapper:hover {
+      border-color: rgba(0, 0, 0, 0.2);
+    }
+    .del-btn {
+      display: none;
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ef4444;
+      color: white;
+      border: none;
+      border-radius: 50%;
+      width: 22px;
+      height: 22px;
+      font-size: 12px;
+      line-height: 22px;
+      text-align: center;
+      cursor: pointer;
+      z-index: 50;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    .editable-wrapper:hover > .del-btn {
+      display: block;
+    }
+
+    /* Editable Text Styling */
+    [contenteditable="true"] {
+      outline: none;
+      min-width: 10px;
+    }
+    [contenteditable="true"]:focus {
+      background: rgba(255, 255, 255, 0.15);
+      border-radius: 4px;
+    }
+    .card [contenteditable="true"]:focus {
+      background: rgba(37, 99, 235, 0.1);
+    }
+
+    /* Header Section */
+    .header {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pill-banner {
+      background-color: #f59e0b;
+      color: #000;
       font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 1px;
+      padding: 6px 24px;
+      border-radius: 50px;
       text-transform: uppercase;
     }
 
-    .ad-preview-box .banner-sub {
-      color: #94A3B8;
-      margin: 0.5rem 0 1rem 0;
+    .main-title {
+      font-family: 'Alex Brush', cursive;
+      font-size: 42px;
+      font-weight: 400;
+      line-height: 1.2;
+      color: #ffffff;
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+      padding: 0 10px;
+    }
+
+    .address-box {
+      background: #ffffff;
+      color: #1a3680;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.5px;
+      padding: 8px 20px;
+      border-radius: 8px;
+      width: 100%;
+      text-align: center;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+
+    .specs-row {
+      display: flex;
+      justify-content: space-between;
+      width: 100%;
+      gap: 15px;
+    }
+    .spec-badge {
+      flex: 1;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    .spec-price { background-color: #064e3b; color: #a7f3d0; }
+    .spec-size { background-color: #1e293b; color: #e2e8f0; }
+
+    /* Photo Grid Section */
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      background: #ffffff;
+      padding: 16px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .photo-upload-box {
+      position: relative;
+      background: #f8fafc;
+      border: 2px dashed #cbd5e1;
+      border-radius: 8px;
+      height: 280px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .photo-upload-box:hover { background: #f1f5f9; }
+    .photo-upload-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+    .photo-placeholder {
+      text-align: center;
+      color: #64748b;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px;
+    }
+    .photo-placeholder span {
+      display: block;
+      font-size: 24px;
+      margin-bottom: 4px;
+    }
+
+    /* Main Content Card */
+    .card {
+      background: #ffffff;
+      color: #1e293b;
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .description-text {
+      font-size: 15px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      color: #334155;
+    }
+    
+    .attributes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 15px;
+      margin-bottom: 20px;
+    }
+    .attr-row {
+      display: flex;
+      align-items: baseline;
+    }
+    .attr-label {
+      font-weight: 700;
+      color: #0f172a;
+      min-width: 170px;
+    }
+    .attr-value {
+      color: #334155;
+      flex: 1;
+    }
+
+    .features-divider {
+      border-top: 1px solid #e2e8f0;
+      margin: 16px 0;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 20px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 14px;
+      color: #0f172a;
+    }
+    .feature-item::before {
+      content: "✓";
+      font-weight: 900;
+      color: #0f172a;
+    }
+
+    /* Footer Section */
+    .footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin-top: 10px;
+    }
+
+    .agent-avatar-box {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      overflow: hidden;
+      background: #cbd5e1;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .agent-avatar-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+
+    .contact-details {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .broker-title {
+      font-size: 11px;
+      color: #cbd5e1;
+      letter-spacing: 0.5px;
+    }
+    .agent-name-phone {
+      font-size: 16px;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .agent-email {
+      font-size: 12px;
+      font-weight: 600;
+      color: #93c5fd;
+    }
+
+    .logo-box {
+      margin-top: 8px;
+      max-width: 220px;
+      height: 35px;
+      background: rgba(255,255,255,0.1);
+      border: 1px dashed rgba(255,255,255,0.3);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
+    }
+    .logo-box img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    .qr-box {
+      width: 90px;
+      height: 90px;
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 6px;
+      cursor: pointer;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+
+    /* File Input Hidden */
+    input[type="file"] { display: none; }
+
+    /* Print Stylesheet */
+    @media print {
+      body {
+        background: none;
+        padding: 0;
+      }
+      .toolbar, .del-btn {
+        display: none !important;
+      }
+      .flyer-container {
+        box-shadow: none;
+        width: 100%;
+        max-width: 800px;
+      }
+      .editable-wrapper {
+        border: none !important;
+      }
+      .photo-upload-box, .logo-box, .agent-avatar-box, .qr-box {
+        border: none !important;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div style="width: 100%;">
-    <header class="app-header">
-      <h1>Pro Realtor Universal Ad Studio</h1>
-      <span style="font-size: 0.85rem; opacity: 0.8;">UK Blue Edition</span>
-    </header>
+  <!-- Top Action Toolbar -->
+  <div class="toolbar">
+    <button onclick="addAttrRow()">+ Add Property Info Line</button>
+    <button onclick="addFeatureItem()">+ Add Checklist Item</button>
+    <button onclick="addCustomTextBlock()">+ Add Text Paragraph</button>
+    <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+  </div>
 
-    <div class="app-container">
-      <!-- Input Sidebar -->
-      <aside class="sidebar">
-        <div class="form-group">
-          <label for="address">Property Address</label>
-          <input type="text" id="address" placeholder="e.g., 118 Blanket Court, Elizabethtown, KY">
+  <!-- Real Estate Flyer Document -->
+  <div class="flyer-container" id="flyer">
+
+    <!-- Header -->
+    <div class="header">
+      <div class="editable-wrapper">
+        <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+        <div class="pill-banner" contenteditable="true">DONT MISS THIS OPPORTUNITY!!!</div>
+      </div>
+
+      <div class="editable-wrapper">
+        <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+        <h1 class="main-title" contenteditable="true">Your Dream Build Lot in Scenic LaRue County!</h1>
+      </div>
+
+      <div class="editable-wrapper" style="width: 100%;">
+        <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+        <div class="address-box" contenteditable="true">
+          LOT 21, LOW COUNTRY COURT, HODGENVILLE, KY., 42748
         </div>
+      </div>
 
-        <div class="inline-group">
-          <div class="form-group">
-            <label for="price">Listing Price</label>
-            <input type="text" id="price" placeholder="$349,900">
-          </div>
-          <div class="form-group">
-            <label for="specs">Beds / Baths</label>
-            <input type="text" id="specs" placeholder="4 Bed / 2.5 Bath">
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="format">Ad Format Target</label>
-          <select id="format">
-            <option value="short-video">Short-Form Video (TikTok / Reels / Shorts)</option>
-            <option value="facebook-ad">Facebook / Instagram Feed Post</option>
-            <option value="open-house">Open House Announcement</option>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label for="highlights">Key Features & Highlights</label>
-          <textarea id="highlights" rows="4" placeholder="- Open concept kitchen&#10;- Private fenced backyard&#10;- Newly upgraded flooring"></textarea>
-        </div>
-
-        <div class="form-group">
-          <label for="cta">Call To Action (CTA)</label>
-          <input type="text" id="cta" value="Message me today to schedule a private walkthrough!">
-        </div>
-
-        <button class="btn-generate" onclick="generateAdStudioOutput()">Generate Studio Assets</button>
-      </aside>
-
-      <!-- Preview Workspace -->
-      <main class="output-workspace">
-        
-        <!-- Generated Script Panel -->
-        <div class="preview-card">
-          <h2>
-            <span>Generated Production Script / Copy</span>
-            <button class="copy-btn" onclick="copyToClipboard('script-content')">Copy Script</button>
-          </h2>
-          <div id="script-content" class="script-output">Fill in the property details on the left and click "Generate Studio Assets" to create your content.</div>
-        </div>
-
-        <!-- Visual Layout Spec Box -->
-        <div class="preview-card">
-          <h2>
-            <span>Visual Concept Mockup</span>
-          </h2>
-          <div class="ad-preview-box">
-            <div id="preview-title" class="banner-title">JUST LISTED</div>
-            <div id="preview-sub" class="banner-sub">Property details will populate here...</div>
-            <div style="color: #FFFFFF; font-weight: bold; font-size: 1.2rem;" id="preview-price">$000,000</div>
+      <div class="specs-row">
+        <div class="editable-wrapper" style="flex:1;">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="spec-badge spec-price">
+            <span>$</span>
+            <span contenteditable="true">Price: $49,000</span>
           </div>
         </div>
-
-      </main>
+        <div class="editable-wrapper" style="flex:1;">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="spec-badge spec-size">
+            <span>📐</span>
+            <span contenteditable="true">Size: 0.82 AC</span>
+          </div>
+        </div>
+      </div>
     </div>
+
+    <!-- Photo Gallery Grid -->
+    <div class="editable-wrapper">
+      <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+      <div class="photo-grid" id="photoGrid">
+        
+        <!-- Photo 1 -->
+        <div class="photo-upload-box" onclick="triggerUpload('photo1')">
+          <input type="file" id="photo1" accept="image/*" onchange="handleImageUpload(event, 'img1', 'ph1')">
+          <div class="photo-placeholder" id="ph1">
+            <span>🗺️</span> Click to Upload Map / Site Plan 1
+          </div>
+          <img id="img1" alt="Property Map 1">
+        </div>
+
+        <!-- Photo 2 -->
+        <div class="photo-upload-box" onclick="triggerUpload('photo2')">
+          <input type="file" id="photo2" accept="image/*" onchange="handleImageUpload(event, 'img2', 'ph2')">
+          <div class="photo-placeholder" id="ph2">
+            <span>📐</span> Click to Upload Map / Site Plan 2
+          </div>
+          <img id="img2" alt="Property Map 2">
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Main Content Card -->
+    <div class="card">
+      <div id="descriptionArea">
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <p class="description-text" contenteditable="true">
+            Discover your opportunity to build the home of your dreams on this newly developed lot in Magnolia Fields! Here is your opportunity to build the home of your dreams on one of these newly developed lots nestled in the heart of scenic LaRue County, Kentucky. These pristine, build-ready lots are situated in a peaceful rural setting while still offering convenient access to nearby amenities, schools, and commuter routes.
+          </p>
+        </div>
+      </div>
+
+      <!-- Attributes Key-Value List -->
+      <div class="attributes-list" id="attributesList">
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="attr-row">
+            <span class="attr-label" contenteditable="true">Topography:</span>
+            <span class="attr-value" contenteditable="true">Level</span>
+          </div>
+        </div>
+
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="attr-row">
+            <span class="attr-label" contenteditable="true">Water:</span>
+            <span class="attr-value" contenteditable="true">County</span>
+          </div>
+        </div>
+
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="attr-row">
+            <span class="attr-label" contenteditable="true">Sewer:</span>
+            <span class="attr-value" contenteditable="true">Septic System</span>
+          </div>
+        </div>
+
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="attr-row">
+            <span class="attr-label" contenteditable="true">Electricity:</span>
+            <span class="attr-value" contenteditable="true">Available - On Property</span>
+          </div>
+        </div>
+
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="attr-row">
+            <span class="attr-label" contenteditable="true">Fence:</span>
+            <span class="attr-value" contenteditable="true">None</span>
+          </div>
+        </div>
+
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="attr-row">
+            <span class="attr-label" contenteditable="true">Outer Structures:</span>
+            <span class="attr-value" contenteditable="true">None</span>
+          </div>
+        </div>
+
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="attr-row">
+            <span class="attr-label" contenteditable="true">Location Features:</span>
+            <span class="attr-value" contenteditable="true">County</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="features-divider"></div>
+
+      <!-- Features Checklist Grid -->
+      <div class="features-grid" id="featuresGrid">
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="feature-item" contenteditable="true">Build-Ready Site</div>
+        </div>
+
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="feature-item" contenteditable="true">LaRue County Schools</div>
+        </div>
+
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="feature-item" contenteditable="true">Scenic Location</div>
+        </div>
+
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="feature-item" contenteditable="true">MLS #1234567</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer Contact Section -->
+    <div class="footer">
+      
+      <!-- Agent Headshot Avatar -->
+      <div class="agent-avatar-box" onclick="triggerUpload('avatarInput')">
+        <input type="file" id="avatarInput" accept="image/*" onchange="handleImageUpload(event, 'avatarImg', 'avatarPh')">
+        <div class="photo-placeholder" id="avatarPh" style="font-size:10px; padding: 20px 5px;">
+          📷 Headshot
+        </div>
+        <img id="avatarImg" alt="Agent Avatar">
+      </div>
+
+      <!-- Agent Info & Brokerage Logo -->
+      <div class="contact-details">
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="broker-title" contenteditable="true">Listed & Brokered by: Pennington Properties</div>
+        </div>
+
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="agent-name-phone" contenteditable="true">
+            Call Patrick Washington | (502) 230-8636
+          </div>
+        </div>
+
+        <div class="editable-wrapper">
+          <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+          <div class="agent-email" contenteditable="true">
+            ✉ CWHOMEKY@GMAIL.COM
+          </div>
+        </div>
+
+        <!-- Broker Logo Upload Area -->
+        <div class="logo-box" onclick="triggerUpload('logoInput')">
+          <input type="file" id="logoInput" accept="image/*" onchange="handleImageUpload(event, 'logoImg', 'logoPh')">
+          <div class="photo-placeholder" id="logoPh" style="font-size: 11px; color: #ffffff;">
+            🏢 Upload Brokerage Logo
+          </div>
+          <img id="logoImg" alt="Brokerage Logo">
+        </div>
+      </div>
+
+      <!-- QR Code Upload Area -->
+      <div class="qr-box" onclick="triggerUpload('qrInput')">
+        <input type="file" id="qrInput" accept="image/*" onchange="handleImageUpload(event, 'qrImg', 'qrPh')">
+        <div class="photo-placeholder" id="qrPh" style="color: #333; font-size:10px;">
+          📱 Upload QR
+        </div>
+        <img id="qrImg" alt="QR Code">
+      </div>
+
+    </div>
+
   </div>
 
   <script>
-    function generateAdStudioOutput() {
-      const address = document.getElementById('address').value || '123 Main Street';
-      const price = document.getElementById('price').value || '$350,000';
-      const specs = document.getElementById('specs').value || '3 Bed / 2 Bath';
-      const format = document.getElementById('format').value;
-      const highlights = document.getElementById('highlights').value || '- Beautiful move-in ready home\n- Great location';
-      const cta = document.getElementById('cta').value || 'Call today for details!';
-
-      let scriptText = '';
-
-      if (format === 'short-video') {
-        scriptText = `[HOOOK - 0 to 3 SECONDS]
-(Visual: Point to camera or walk into open doorway)
-"Stop scrolling if you've been looking for the perfect home in this neighborhood!"
-
-[BODY - 4 to 15 SECONDS]
-(Visual: Fast cut transitions showcasing kitchen, living area, and backyard)
-"Welcome to ${address}! This property features ${specs} and is priced at ${price}."
-
-Key Highlights:
-${highlights}
-
-[CALL TO ACTION - 15 to 30 SECONDS]
-(Visual: Pointing to screen text overlay)
-"${cta} Link in bio or drop a comment below for full details!"`;
-      } else if (format === 'open-house') {
-        scriptText = `🚨 OPEN HOUSE ANNOUNCEMENT 🚨
-
-📍 Location: ${address}
-💰 Offered at: ${price}
-🏡 Specs: ${specs}
-
-Features You'll Love:
-${highlights}
-
-🗓 Join us for the live walk-through event this weekend!
-👉 ${cta}`;
-      } else {
-        scriptText = `🏡 JUST LISTED | ${address}
-
-Offered at ${price} | ${specs}
-
-If you are looking for quality and comfort, this home has it all:
-${highlights}
-
-📩 ${cta} Contact us direct for photos and full details!`;
-      }
-
-      document.getElementById('script-content').textContent = scriptText;
-      document.getElementById('preview-title').textContent = format === 'open-house' ? 'OPEN HOUSE' : 'JUST LISTED';
-      document.getElementById('preview-sub').textContent = `${address} • ${specs}`;
-      document.getElementById('preview-price').textContent = price;
+    // Trigger hidden file inputs
+    function triggerUpload(inputId) {
+      document.getElementById(inputId).click();
     }
 
-    function copyToClipboard(elementId) {
-      const text = document.getElementById(elementId).textContent;
-      navigator.clipboard.writeText(text).then(() => {
-        alert('Copied script to clipboard!');
-      });
+    // Process image selection and display preview
+    function handleImageUpload(event, imgId, placeholderId) {
+      const file = event.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          const img = document.getElementById(imgId);
+          const ph = document.getElementById(placeholderId);
+          img.src = e.target.result;
+          img.style.display = 'block';
+          if(ph) ph.style.display = 'none';
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    // Delete individual wrappers
+    function deleteWrapper(buttonEl) {
+      const wrapper = buttonEl.closest('.editable-wrapper');
+      if (wrapper) {
+        wrapper.remove();
+      }
+    }
+
+    // Add new property attribute row dynamically
+    function addAttrRow() {
+      const list = document.getElementById('attributesList');
+      const newWrapper = document.createElement('div');
+      newWrapper.className = 'editable-wrapper';
+      newWrapper.innerHTML = `
+        <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+        <div class="attr-row">
+          <span class="attr-label" contenteditable="true">New Field:</span>
+          <span class="attr-value" contenteditable="true">Enter details here</span>
+        </div>
+      `;
+      list.appendChild(newWrapper);
+    }
+
+    // Add new feature checklist item
+    function addFeatureItem() {
+      const grid = document.getElementById('featuresGrid');
+      const newWrapper = document.createElement('div');
+      newWrapper.className = 'editable-wrapper';
+      newWrapper.innerHTML = `
+        <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+        <div class="feature-item" contenteditable="true">New Feature Item</div>
+      `;
+      grid.appendChild(newWrapper);
+    }
+
+    // Add custom text paragraph block
+    function addCustomTextBlock() {
+      const area = document.getElementById('descriptionArea');
+      const newWrapper = document.createElement('div');
+      newWrapper.className = 'editable-wrapper';
+      newWrapper.innerHTML = `
+        <button class="del-btn" onclick="deleteWrapper(this)">✕</button>
+        <p class="description-text" contenteditable="true">
+          Type your custom description or notice here...
+        </p>
+      `;
+      area.appendChild(newWrapper);
     }
   </script>
 </body>
